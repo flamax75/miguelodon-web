@@ -2,18 +2,47 @@
 
 Última actualización: 28 de diciembre de 2026.
 
-## Estado operativo
+## Estado operativo v1.2.1
 
-- **Implementado y verificado localmente:** v1.2.0, caché `miguelodon-v1.2.0`.
-- **Publicado y verificado:** v1.2.0, commit funcional `1ff2633`, ejecución nativa [52384522080](https://github.com/flamax75/miguelodon-web/actions/runs/52384522080), completed/success. Descarga mediante curl: HTML, CSS, JS, SW y logo coinciden byte a byte con el commit. SW público: `miguelodon-v1.2.0`.
-- Rama activa: `main`. Remoto: `https://github.com/flamax75/miguelodon-web.git`.
-- HEAD y remoto coincidían en `2d81cde` al comenzar; último commit funcional anterior: `344c63f`.
-- Git tras el commit funcional y push: limpio y sincronizado con origin/main en `1ff2633`. Este registro se guarda en un commit documental adicional; comprobar su resultado mediante el historial de Pages. No se incluyen scripts, capturas ni dependencias de pruebas temporales.
-- GitHub Pages: **Deploy from a branch → main → / (root)**, configurado manualmente por el usuario; sin workflow personalizado.
-- URL: <https://flamax75.github.io/miguelodon-web/>.
-- `miguelodon.com` sin conectar. Se conservan `noindex, nofollow`, bloqueo de robots y ausencia de CNAME. No se modificaron DNS.
+- **Implementado y verificado localmente:** v1.2.1, caché `miguelodon-v1.2.1`. Pendiente commit/push y verificación pública al redactar este registro.
+- **Publicado y verificado anteriormente:** v1.2.0, funcional `1ff2633` y documental `7153e95`; ejecuciones `52384522080` y `52384812066`, success.
+- Inicio de esta intervención: Git limpio, HEAD y remoto comprobados en `7153e95`. Rama `main`, remoto `https://github.com/flamax75/miguelodon-web.git`.
+- GitHub Pages: **Deploy from a branch → main → / (root)**. URL: <https://flamax75.github.io/miguelodon-web/>. Sin workflows personalizados.
+- Diseño general aprobado por el usuario tras revisión visual. Solo se modifican instalación, lógica de intro, tamaño visual del botón de salto y caché. No se modifican vídeos, logotipos, secciones ni el diseño aprobado.
+- `miguelodon.com` sin conectar; noindex, robots y ausencia de CNAME conservados.
 
-## Cambios manuales recuperados
+## Implementado en v1.2.1
+
+- Banner no modal negro/verde, con título y texto solicitados, opciones Android/escritorio e iPhone/iPad, cierre y «Ahora no». Altura limitada al 50 % del viewport y scroll interno en poco espacio; no bloquea la navegación ni cubre WhatsApp.
+- Instalación nativa únicamente si existe `beforeinstallprompt`; instrucciones alternativas Android (incluidos Firefox/Samsung) y Safari para iPhone/iPad. Sin botones inoperantes si no existe el evento. Escritorio recibe oferta cuando el navegador emite la señal nativa.
+- Oculto durante la intro, en standalone y tras `appinstalled`. Cierre voluntario recordado por sesión con `miguelodon-install-dismissed`; reapertura voluntaria desde el enlace del pie. No se pretende detectar una instalación externa que el navegador no comunique.
+- Intro una vez por carga completa: entrada, recarga y arranque nuevo de PWA. No se repite al navegar entre secciones, usar menú ni recuperar la página abierta. Retiradas lectura/escritura de `miguelodon-intro-seen`; cualquier clave antigua resulta inocua. Sin localStorage para esta lógica.
+- Vídeo móvil/escritorio, autoplay silenciado, inline, duración y transición conservados. Saltar detiene la reproducción inmediatamente; al finalizar la transición aparece el banner si corresponde. Movimiento reducido omite la intro.
+- Seguridad: error de recurso o rechazo de play cierra la intro; watchdog de 8 segundos sin progreso visible evita bloqueos, se renueva con timeupdate y se suspende mientras la página está oculta. Ya no existe corte fijo de 15 segundos.
+- Botón existente con tipografía y padding reducidos aproximadamente 20 %; pseudoelemento amplía el área táctil a 48 px sin agrandar su apariencia ni cambiar ubicación.
+- SW v1.2.1; vídeos fuera del precache y eliminación de cachés antiguas limitada al prefijo de este proyecto.
+
+## Verificado en v1.2.1
+
+Pruebas específicas con Playwright/Chrome headless, sin repetir la matriz completa de v1.2.0 ni añadir dependencias de producción:
+
+- Intro en primera carga aun con la antigua clave de sesión presente; nueva reproducción al recargar; ausencia de repetición por hashes, menú y eventos de retorno a la página.
+- Reproducción real hasta ended y cierre mediante Saltar; banner solo después de cerrar la intro. Recursos móvil/escritorio seleccionados según viewport.
+- `beforeinstallprompt`, prompt y `appinstalled` simulados: botón funcional, ocultación tras instalación; cierre y «Ahora no» persistentes durante la sesión, incluido evento de instalación recibido después del cierre.
+- Simulaciones Android/iPhone y standalone (señal navigator.standalone), instrucciones alternativas sin botón nativo, movimiento reducido. Esto no equivale a instalación física.
+- Vídeo abortado, autoplay rechazado y play sin progreso: portada liberada, main sin inert y aviso disponible.
+- Responsive representativo: 320×700, 390×844, 768×1024, 1440×900 y 667×375. Tras aplicar el resize: scrollWidth = clientWidth y banner limitado a media pantalla. Inspección de capturas móvil/escritorio; la primera lectura instantánea durante resize se repitió tras renderizar, sin cambios ajenos al alcance.
+- Actualización real en servidor temporal bajo `/`: worker v1.2.0 → v1.2.1, caché anterior eliminada. Recarga offline con logo disponible y salida segura de la intro sin vídeo. Ningún vídeo en las cachés. Sin errores JS en esta prueba.
+- Botón de salto: ancho/alto visual equivalentes al 81,1 % del anterior en móvil y escritorio; área táctil computada de 48 px y clic fuera de la caja visual comprobado. Fallo de prompt nativo vuelve a instrucciones; cierre operativo con sessionStorage bloqueado. Sin errores JS en estas comprobaciones.
+- Pruebas restantes bajo `/miguelodon-web/`, verificaciones sintácticas de app/SW y diff. Scripts y capturas exclusivamente en `/tmp`.
+
+## Pendiente v1.2.1
+
+- Commit/push y despliegue público verificado, con comparación de archivos y curl del SW.
+- Instalación nativa y experiencia de arranque/retorno en Android físico e iPhone/iPad Safari. Eventos nativos de instalación probados mediante simulación; no se afirma instalación real.
+- Revisión humana del nuevo banner y botón. Diseño general anterior ya aprobado.
+
+## Historial: cambios manuales recuperados en v1.2.0
 
 El usuario cambió Pages de Actions a publicación desde rama y creó el commit vacío `2d81cde`, resolviendo el bloqueo antiguo. Comprobó mediante curl v1.1.0 y realizó pruebas Android, incluida una indicada como incógnito, que detectaron título cortado, desbordamiento y menú superpuesto. Al comenzar esta sesión había cambios en los tres documentos y un PNG nuevo sin seguimiento. Se revisó el diff y se incorporó el contexto reciente sin recuperar configuraciones antiguas.
 
@@ -35,7 +64,7 @@ El usuario cambió Pages de Actions a publicación desde rama y creó el commit 
 2. `.hero__title`: `15vw` con Orbitron producía 407,58 px de ancho a 390 px (borde derecho 430,98); el hero recortaba la palabra. Se corrigieron tamaño y medición real sin eliminar relieve ni movimiento.
 3. `.site-header.is-scrolled`: `backdrop-filter` establecía el bloque de referencia del menú fixed. Medición anterior: menú de 253,19 px de alto. Eliminado el filtro innecesario sobre fondo opaco, ahora ocupa desde y=56,8 hasta el pie del viewport.
 
-## Verificado en esta intervención
+## Verificación histórica v1.2.0
 
 Pruebas automatizadas con Playwright y Google Chrome headless instalado, servidor local HTTP y subruta `/miguelodon-web/`; no constituyen aprobación en teléfono físico.
 
@@ -59,8 +88,8 @@ La [documentación oficial de Codex](https://learn.chatgpt.com/docs/agent-config
 
 ## Pendiente y límites
 
-- Verificación del despliegue funcional v1.2.0 completada. Al cerrar la sesión se verificará la ejecución del commit documental posterior y se informará en la entrega; no se creará otro commit para registrar su propio SHA.
-- **Aprobación móvil pendiente del usuario en su Android físico**, incluyendo navegación, giro, menú, desplazamiento y nueva caché. No dar por aprobada por estas simulaciones.
+- Despliegues funcional y documental de v1.2.0 verificados; los nuevos resultados se registran en el apartado v1.2.1.
+- El usuario ha aprobado el diseño general tras revisión visual. Las nuevas funciones v1.2.1 requieren comprobación física adicional; no atribuir esta aprobación a pruebas de instalación todavía no realizadas.
 - Instalación física Android e iPhone/Safari pendientes. No se ha realizado una auditoría completa en otros motores ni Lighthouse en esta intervención.
 - Google Fonts depende de conexión; el respaldo local sigue siendo legible. Galería con originales de 201×201: ampliación deliberadamente contenida.
 - Tras aprobación visual/contenido: confirmar enlace de Facebook y días si se desean publicar; conectar dominio solo con autorización expresa siguiendo README y validar HTTPS/SEO/PWA en destino.
@@ -69,7 +98,7 @@ La [documentación oficial de Codex](https://learn.chatgpt.com/docs/agent-config
 
 README describe funcionamiento y mantenimiento; AGENTS fija normas permanentes; este archivo registra estado, evidencias y próximos pasos. Los resultados históricos se sustituyen por resultados actuales, sin presentar intenciones como hechos.
 
-## Registro de publicación de esta intervención
+## Registro histórico de publicación v1.2.0
 
 - `1ff2633` — `feat: refinar cabecera y responsive con placas 3D v1.2.0`; commit y push a origin/main realizados.
 - Pages `52384522080`: success para el SHA funcional. Comprobados archivos públicos y caché v1.2.0; mecanismo de publicación conservado. Prueba adicional en Chrome sobre la URL pública a 390 px: scrollWidth/clientWidth 390/390, título completo, menú hacia Contacto correcto, cero errores JS y ambas cachés v1.2.0.

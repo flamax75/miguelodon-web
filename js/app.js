@@ -8,21 +8,11 @@
   const select = (selector, context = doc) => context.querySelector(selector);
   const selectAll = (selector, context = doc) => [...context.querySelectorAll(selector)];
 
-  // Introducción: una vez por sesión, un solo vídeo según el dispositivo.
+  // Introducción: una vez por carga completa, un solo vídeo según el dispositivo.
   const intro = select("#intro");
   const introVideo = select("#intro-video");
   const introSkip = select("#intro-skip");
   let introTimer;
-
-  const hasSeenIntro = () => {
-    try { return sessionStorage.getItem("miguelodon-intro-seen") === "1"; }
-    catch { return false; }
-  };
-
-  const markIntroSeen = () => {
-    try { sessionStorage.setItem("miguelodon-intro-seen", "1"); }
-    catch { /* La navegación sigue disponible si el almacenamiento está bloqueado. */ }
-  };
 
   const setPageInert = (value) => {
     [select("#site-header"), select("main"), select("footer"), select(".whatsapp-float")]
@@ -32,7 +22,7 @@
   const closeIntro = () => {
     if (!intro || intro.hidden || intro.classList.contains("is-closing")) return;
     clearTimeout(introTimer);
-    markIntroSeen();
+    introVideo.pause();
     intro.classList.add("is-closing");
     document.body.classList.remove("intro-active");
     setPageInert(false);
@@ -43,11 +33,12 @@
       intro.hidden = true;
       intro.classList.remove("is-closing");
       select("#inicio")?.focus({ preventScroll: true });
+      updateInstallBanner();
     }, reduceMotion.matches ? 0 : 850);
   };
 
   const startIntro = () => {
-    if (!intro || reduceMotion.matches || hasSeenIntro() || previewMode) return;
+    if (!intro || reduceMotion.matches || previewMode) return;
     intro.hidden = false;
     document.body.classList.add("intro-active");
     setPageInert(true);
@@ -57,17 +48,25 @@
     introVideo.src = mobile ? "assets/videos/intro-mobile.mp4" : "assets/videos/intro-desktop.mp4";
     introVideo.addEventListener("canplay", () => introVideo.classList.add("is-ready"), { once: true });
     introVideo.addEventListener("ended", closeIntro, { once: true });
-    introVideo.addEventListener("error", () => { introTimer = setTimeout(closeIntro, 3200); }, { once: true });
+    // El watchdog se renueva con el progreso real, sin recortar la duración del vídeo.
+    const armIntroSafety = () => {
+      clearTimeout(introTimer);
+      if (!doc.hidden && !intro.hidden && !intro.classList.contains("is-closing")) {
+        introTimer = setTimeout(closeIntro, 8000);
+      }
+    };
+    introVideo.addEventListener("timeupdate", armIntroSafety);
+    introVideo.addEventListener("error", closeIntro, { once: true });
+    doc.addEventListener("visibilitychange", armIntroSafety);
+    armIntroSafety();
     const playAttempt = introVideo.play();
-    if (playAttempt) playAttempt.catch(() => { introTimer = setTimeout(closeIntro, 3200); });
-    introTimer = setTimeout(closeIntro, 15000);
+    if (playAttempt) playAttempt.catch(closeIntro);
   };
 
   introSkip?.addEventListener("click", closeIntro);
   doc.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && intro && !intro.hidden) closeIntro();
   });
-  startIntro();
 
   // Navegación móvil y sección activa.
   const header = select("#site-header");
@@ -234,41 +233,84 @@
   lightbox?.addEventListener("click", (event) => { if (event.target === lightbox) closeLightbox(); });
   lightbox?.addEventListener("close", () => galleryTrigger?.focus());
 
-  // Instalación PWA e instrucciones de iPhone.
+  // Instalación: señal nativa cuando existe; instrucciones sin inferir instalaciones externas.
   const installButton = select("#install-button");
-  const installDialog = select("#install-dialog");
-  const installCopy = select("#install-copy");
+  const installBanner = select("#install-banner");
   const installConfirm = select("#install-confirm");
-  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
-  const isStandalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  const installHelp = select("#install-help");
+  const ua = navigator.userAgent;
+  const isIOS = /iphone|ipad|ipod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+  const isAndroid = /android/i.test(ua);
+  const standaloneMode = matchMedia("(display-mode: standalone)");
+  const isStandalone = () => standaloneMode.matches || navigator.standalone === true;
   let installPrompt = null;
+  let installationConfirmed = false;
+  let bannerDismissed = false;
+  try { bannerDismissed = sessionStorage.getItem("miguelodon-install-dismissed") === "1"; }
+  catch { /* El cierre sigue vigente en esta carga si el almacenamiento está bloqueado. */ }
 
-  if (isIOS && !isStandalone) installButton.hidden = false;
+  const dismissInstallBanner = () => {
+    const hadFocus = installBanner.contains(doc.activeElement);
+    bannerDismissed = true;
+    installBanner.hidden = true;
+    try { sessionStorage.setItem("miguelodon-install-dismissed", "1"); }
+    catch { /* No se requiere almacenamiento para navegar. */ }
+    if (hadFocus) select("#inicio")?.focus({ preventScroll: true });
+  };
+  const updateInstallBanner = (requested = false) => {
+    const eligible = !isStandalone() && !installationConfirmed && (isIOS || isAndroid || !!installPrompt);
+    installButton.hidden = !eligible;
+    installConfirm.hidden = !installPrompt;
+    installHelp.hidden = !!installPrompt;
+    if (installPrompt) {
+      installHelp.textContent = "Instálala directamente desde tu navegador compatible";
+    } else if (isIOS) {
+      installHelp.textContent = "En Android, abre el menú del navegador y busca «Instalar aplicación» o «Añadir a pantalla de inicio», si está disponible.";
+    } else if (/Firefox/i.test(ua)) {
+      installHelp.textContent = "En Firefox para Android, abre el menú ⋮ y busca «Instalar», si está disponible.";
+    } else if (/SamsungBrowser/i.test(ua)) {
+      installHelp.textContent = "En Samsung Internet, abre el menú y busca «Añadir página a» → «Pantalla de inicio», si está disponible.";
+    } else {
+      installHelp.textContent = "Abre el menú ⋮ del navegador y busca «Instalar aplicación» o «Añadir a pantalla de inicio», si está disponible. Si estás dentro de otra app, abre esta web en tu navegador.";
+    }
+    installBanner.hidden = !eligible || !intro.hidden || (bannerDismissed && !requested);
+  };
   addEventListener("beforeinstallprompt", (event) => {
     event.preventDefault();
     installPrompt = event;
-    installButton.hidden = false;
+    updateInstallBanner();
   });
   installButton?.addEventListener("click", () => {
-    if (isIOS && !installPrompt) {
-      installCopy.textContent = "En Safari, pulsa Compartir y después «Añadir a pantalla de inicio».";
-      installConfirm.hidden = true;
-    } else {
-      installCopy.textContent = "Instala MIGUELODÓN CORP para acceder rápidamente desde tu dispositivo.";
-      installConfirm.hidden = false;
-    }
-    installDialog.showModal();
+    updateInstallBanner(true);
+    if (!installBanner.hidden) select("#install-close").focus();
   });
-  select("#install-close")?.addEventListener("click", () => installDialog.close());
-  installConfirm?.addEventListener("click", async () => {
+  select("#install-close").addEventListener("click", dismissInstallBanner);
+  select("#install-later").addEventListener("click", dismissInstallBanner);
+  installBanner.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") dismissInstallBanner();
+  });
+  installConfirm.addEventListener("click", async () => {
     if (!installPrompt) return;
-    installDialog.close();
-    installPrompt.prompt();
-    await installPrompt.userChoice;
+    const prompt = installPrompt;
     installPrompt = null;
-    installButton.hidden = true;
+    installConfirm.disabled = true;
+    try {
+      await prompt.prompt();
+      await prompt.userChoice;
+      dismissInstallBanner();
+    } catch {
+      // Si falla la solicitud, se muestran instrucciones en lugar de un botón inerte.
+    } finally {
+      installConfirm.disabled = false;
+      updateInstallBanner();
+    }
   });
-  addEventListener("appinstalled", () => { installButton.hidden = true; });
+  addEventListener("appinstalled", () => {
+    installationConfirmed = true;
+    installPrompt = null;
+    updateInstallBanner();
+  });
+  standaloneMode.addEventListener("change", () => updateInstallBanner());
 
   // Estado offline y service worker compatible con subruta.
   const offlineStatus = select("#offline-status");
@@ -290,5 +332,7 @@
     const previewSection = new URLSearchParams(location.search).get("section");
     if (previewSection) select(`#${CSS.escape(previewSection)}`)?.scrollIntoView();
   }
+  startIntro();
+  updateInstallBanner();
   root.classList.remove("no-js");
 })();

@@ -66,9 +66,10 @@ a { color: inherit; }
 .intro__shade { z-index: 2; pointer-events: none; background: linear-gradient(180deg, rgba(11,13,14,.04), rgba(11,13,14,.28)); }
 .intro__skip {
   position: absolute; z-index: 4; right: max(1.2rem, env(safe-area-inset-right)); top: max(1.2rem, env(safe-area-inset-top));
-  padding: .65rem .9rem; border: 1px solid rgba(255,255,255,.4); background: rgba(11,13,14,.6); color: var(--white);
-  font: 600 .74rem var(--font-display); letter-spacing: .08em; text-transform: uppercase; cursor: pointer;
+  padding: .52rem .72rem; border: 1px solid rgba(255,255,255,.4); background: rgba(11,13,14,.6); color: var(--white);
+  font: 600 .6rem var(--font-display); letter-spacing: .08em; text-transform: uppercase; cursor: pointer;
 }
+.intro__skip::after { content: ""; position: absolute; inset: 50% 0 auto; height: max(100%, 48px); transform: translateY(-50%); }
 .intro__skip:hover { border-color: var(--green); color: var(--green); }
 
 /* Cabecera */
@@ -254,9 +255,19 @@ a { color: inherit; }
 .whatsapp-float:hover { transform: scale(1.08); }
 .whatsapp-float svg { width: 1.75rem; fill: #fff; }
 @keyframes whatsapp-pulse { 60% { box-shadow: 0 .8rem 2rem rgba(0,0,0,.35), 0 0 0 0 rgba(0,255,77,.3); } 90%, 100% { box-shadow: 0 .8rem 2rem rgba(0,0,0,.35), 0 0 0 1rem transparent; } }
-.install-dialog { width: min(90vw, 30rem); padding: 3rem 2rem 2rem; border: 1px solid rgba(0,255,77,.4); background: #121618; color: var(--white); }
-.install-dialog h2 { font: 700 1.3rem var(--font-display); text-transform: uppercase; }
-.install-dialog p { color: var(--muted); }
+/* Aviso de instalación no modal, independiente del diseño de las secciones. */
+.install-banner { position: fixed; z-index: 750; left: max(1rem, env(safe-area-inset-left)); bottom: max(5.5rem, env(safe-area-inset-bottom)); width: min(30rem, calc(100% - 2rem)); max-height: 50svh; overflow-y: auto; overscroll-behavior: contain; padding: 1.1rem; border: 1px solid var(--green); background: #0b0d0e; color: var(--white); box-shadow: 0 .8rem 2rem #0009; }
+.install-banner[hidden], .install-banner [hidden] { display: none; }
+.install-banner h2 { margin: 0 2.5rem .65rem 0; font: 700 .9rem/1.5 var(--font-display); color: var(--green); }
+.install-banner h3 { margin: 0 0 .4rem; font: 600 .76rem/1.5 var(--font-display); }
+.install-banner h3 span { font: 400 .72rem var(--font-body); color: var(--muted); }
+.install-banner p { margin: .4rem 0; font-size: .78rem; line-height: 1.55; }
+.install-banner__options { display: grid; gap: .75rem; margin-top: .8rem; }
+.install-banner__options > div { border-top: 1px solid var(--line); padding-top: .65rem; }
+.install-banner .button { min-height: 48px; padding: .6rem .8rem; font-size: .65rem; }
+.install-banner__close { position: absolute; top: .15rem; right: .15rem; width: 48px; height: 48px; border: 0; background: none; color: var(--green); font-size: 1.5rem; cursor: pointer; }
+.install-banner__later { min-height: 48px; margin-top: .4rem; padding: .4rem .8rem; border: 1px solid var(--line); background: none; color: var(--silver); font-size: .78rem; cursor: pointer; }
+body.menu-open .install-banner { visibility: hidden; }
 .offline-status { position: fixed; z-index: 1000; left: 50%; bottom: 1rem; width: min(90vw, 28rem); padding: .7rem 1rem; background: var(--orange); color: var(--black); font-size: .8rem; font-weight: 700; text-align: center; transform: translateX(-50%); }
 
 /* Revelado */

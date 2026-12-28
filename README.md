@@ -62,11 +62,17 @@ Cada push a `main` activa el mecanismo nativo de Pages. No crear mecanismos alte
 
 ## Sistema visual vigente
 
-- La introducción reproduce un único vídeo adaptado al dispositivo, sin logotipos superpuestos, y conserva el salto y la transición cinematográfica.
+- La introducción reproduce un único vídeo adaptado al dispositivo por cada carga completa (también al recargar o iniciar la PWA de nuevo), sin logotipos superpuestos. No se repite por navegación interna ni por recuperar la app en segundo plano. Respeta movimiento reducido; los fallos de reproducción y la ausencia de progreso liberan la portada.
 - Los títulos principales usan relieve metálico multicapa, reflejos y oscilaciones con ritmos diferenciados.
 - El banner corporativo de Nosotros se presenta completo como placa suspendida 3D, con oscilación limitada, barrido luminoso y respuesta sutil al cursor.
 - Las animaciones ambientales se pausan fuera del viewport y se desactivan con `prefers-reduced-motion`; en móvil se reduce la amplitud 3D.
-- La versión de caché vigente es `miguelodon-v1.2.0`; los vídeos continúan fuera del precache inicial.
+- La versión de caché vigente es `miguelodon-v1.2.1`; los vídeos continúan fuera del precache inicial.
+
+## Instalación PWA
+
+El aviso no modal aparece tras terminar o saltar la intro, o directamente con movimiento reducido. Android/iOS reciben instrucciones; los navegadores que emiten `beforeinstallprompt` ofrecen un botón nativo, también en escritorio. Sin ese evento no se muestra un botón de instalación inoperante. En iPhone/iPad se indica el procedimiento de Safari.
+
+El cierre y «Ahora no» se recuerdan durante la sesión con `miguelodon-install-dismissed`; el enlace del pie permite abrir el aviso voluntariamente. El modo standalone y el evento `appinstalled` ocultan la oferta. No se presume conocer instalaciones fuera de estas señales. La intro ya no consulta ni escribe `miguelodon-intro-seen`.
 
 ## Mantenimiento
 

@@ -39,6 +39,8 @@ Después, ejecutar `git status --short --branch`, revisar `git log`, contrastar 
 
 ## Convenciones
 
+- El diseño general está aprobado. Limitar cada intervención a su alcance solicitado; comunicar hallazgos ajenos sin modificarlos.
+
 - CSS principal: `css/styles.css`; JavaScript principal: `js/app.js`.
 - Assets web únicos en `assets/`; las fuentes originales excluidas por `.gitignore` se conservan solo localmente.
 - Usar nombres de archivos en minúsculas y kebab-case.

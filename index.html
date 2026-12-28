@@ -235,12 +235,24 @@
     <figure><img id="lightbox-image" src="assets/galeria/celosias-metalicas.jpg" alt=""><figcaption id="lightbox-title"></figcaption></figure>
   </dialog>
 
-  <dialog class="install-dialog" id="install-dialog" aria-labelledby="install-title">
-    <button class="lightbox__close" id="install-close" type="button" aria-label="Cerrar instrucciones">Cerrar</button>
-    <h2 id="install-title">Instalar MIGUELODÓN</h2>
-    <p id="install-copy">Instala la aplicación para un acceso rápido.</p>
-    <button class="button button--primary" id="install-confirm" type="button">Instalar ahora</button>
-  </dialog>
+  <aside class="install-banner" id="install-banner" aria-labelledby="install-title" hidden>
+    <button class="install-banner__close" id="install-close" type="button" aria-label="Cerrar aviso de instalación">×</button>
+    <h2 id="install-title">INSTALA NUESTRA APP</h2>
+    <p>Accede a MIGUELODÓN directamente desde tu pantalla de inicio. Sin pasar por una tienda de aplicaciones.</p>
+    <div class="install-banner__options">
+      <div>
+        <h3>Android <span>/ escritorio compatible</span></h3>
+        <button class="button button--primary" id="install-confirm" type="button" hidden>Instalar aplicación</button>
+        <p>Instálala directamente desde tu navegador compatible.</p>
+        <p id="install-help"></p>
+      </div>
+      <div>
+        <h3>iPhone / iPad</h3>
+        <p>En Safari, pulsa Compartir y selecciona “Añadir a pantalla de inicio”.</p>
+      </div>
+    </div>
+    <button class="install-banner__later" id="install-later" type="button">Ahora no</button>
+  </aside>
 
   <div class="offline-status" id="offline-status" role="status" aria-live="polite" hidden>Sin conexión. Mostrando contenido disponible.</div>
   <script src="js/app.js" defer></script>
