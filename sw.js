@@ -1,4 +1,4 @@
-const CACHE_VERSION = "miguelodon-v1.1.0";
+const CACHE_VERSION = "miguelodon-v1.2.0";
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 const BASE = new URL("./", self.location.href);
@@ -17,6 +17,7 @@ const PRECACHE = [
   "assets/icons/icon-maskable-512.png",
   "assets/icons/apple-touch-icon.png",
   "assets/logos/logo-horizontal.webp",
+  "assets/logos/logo-header-transparent.webp",
   "assets/servicios/corte-laser.webp"
 ].map((path) => new URL(path, BASE).href);
 

@@ -4,8 +4,9 @@ Sitio corporativo estático de **MIGUELODÓN CORP**, desarrollado por **Flamax M
 
 ## Estado y publicación
 
+- Repositorio: <https://github.com/flamax75/miguelodon-web>.
 - Rama de publicación: `main`.
-- Despliegue automático: GitHub Pages publica la raíz de `main` mediante su flujo nativo `pages build and deployment`; no se mantiene un workflow personalizado redundante.
+- Publicación automática: **Deploy from a branch → main → / (root)**, configurada manualmente por el usuario. Sin workflow personalizado.
 - Publicación provisional activa: <https://flamax75.github.io/miguelodon-web/>.
 - Dominio definitivo reservado: `https://miguelodon.com` (todavía no conectado).
 - La versión provisional incluye `noindex, nofollow`; no existe archivo `CNAME` y no se debe crear hasta aprobar la migración.
@@ -50,7 +51,7 @@ python3 -m http.server 8080
 
 Abrir `http://localhost:8080/`. El service worker no se registra en `file://`.
 
-Cada `push` a `main` activa la publicación configurada de GitHub Pages. No añadir otro workflow de despliegue salvo que se cambie deliberadamente el mecanismo en `Settings → Pages`.
+Cada push a `main` activa el mecanismo nativo de Pages. No crear mecanismos alternativos sin autorización. Consultar las normas de [AGENTS.md](AGENTS.md) antes de modificar el proyecto.
 
 ## Contenido y recursos
 
@@ -65,7 +66,17 @@ Cada `push` a `main` activa la publicación configurada de GitHub Pages. No aña
 - Los títulos principales usan relieve metálico multicapa, reflejos y oscilaciones con ritmos diferenciados.
 - El banner corporativo de Nosotros se presenta completo como placa suspendida 3D, con oscilación limitada, barrido luminoso y respuesta sutil al cursor.
 - Las animaciones ambientales se pausan fuera del viewport y se desactivan con `prefers-reduced-motion`; en móvil se reduce la amplitud 3D.
-- La versión de caché vigente es `miguelodon-v1.1.0`; los vídeos continúan fuera del precache inicial.
+- La versión de caché vigente es `miguelodon-v1.2.0`; los vídeos continúan fuera del precache inicial.
+
+## Mantenimiento
+
+- Leer README, AGENTS y ESTADO_PROYECTO; revisar Git antes de editar.
+- Cabecera negra con WebP transparente de 900 × 300 px (76.532 bytes). PNG original de 2172 × 724 conservado; los logotipos anteriores siguen disponibles y el pie mantiene el horizontal.
+- El título se ajusta al ancho medido al redimensionar y al cargar fuentes. Los barridos permanecen dentro del título sin recorte horizontal global.
+- Principios de Nosotros: placas con perspectiva y retrasos de 120 ms; hover en escritorio, entrada en pantalla con puntero táctil y alternativa sin movimiento.
+- Probar la matriz responsive de AGENTS, revisar consola, navegación y PWA. No se requieren dependencias de producción ni build.
+- Si cambian recursos cacheados, incrementar `CACHE_VERSION` y actualizar PRECACHE en `sw.js`; los vídeos nunca se precachean. Confirmar eliminación de cachés anteriores.
+- Publicar mediante commit y push a `main`; verificar el SHA de Pages y comparar archivos públicos. Registrar el resultado en ESTADO_PROYECTO sin confundir código local con publicación.
 
 ## Migración posterior a miguelodon.com
 

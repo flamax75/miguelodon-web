@@ -8,7 +8,7 @@ Antes de realizar cualquier modificación, **leer completos y en este orden**:
 2. `AGENTS.md`
 3. `ESTADO_PROYECTO.md`
 
-Después, ejecutar `git status --short --branch`, revisar los cambios existentes y no sobrescribir trabajo ajeno.
+Después, ejecutar `git status --short --branch`, revisar `git log`, contrastar `origin/main` con el remoto real y revisar el diff. Respetar los cambios manuales del usuario; sus instrucciones más recientes prevalecen sobre el contexto histórico.
 
 ## Alcance técnico
 
@@ -16,7 +16,7 @@ Después, ejecutar `git status --short --branch`, revisar los cambios existentes
 - No añadir frameworks, backend, base de datos ni proceso de build sin autorización expresa.
 - Mantener rutas relativas para funcionar tanto en `/miguelodon-web/` como en `/`.
 - Preservar accesibilidad, navegación por teclado, responsive design y `prefers-reduced-motion`.
-- Comprobar al menos 360, 390, 768, 1024 y 1920 px cuando haya cambios visuales.
+- Cuando haya cambios visuales, probar en navegador a 320, 360, 375, 390, 393, 412, 430, 768, 1024, 1440 y 1920 px, más móvil horizontal. Medir scrollWidth/clientWidth durante animaciones, navegación y apertura/cierre del menú; no basta inspeccionar CSS.
 - Mantener actualizados `README.md`, este archivo y `ESTADO_PROYECTO.md` al finalizar cada sesión relevante.
 
 ## Restricciones de contenido
@@ -30,7 +30,8 @@ Después, ejecutar `git status --short --branch`, revisar los cambios existentes
 
 - Rama principal y de Pages: `main`.
 - Provisional: `https://flamax75.github.io/miguelodon-web/`.
-- La publicación vigente usa el flujo nativo de GitHub Pages `pages build and deployment` desde `main`; no recrear `.github/workflows/pages.yml` ni añadir un segundo mecanismo salvo cambio deliberado de configuración.
+- Mecanismo oficial: **Deploy from a branch → main → / (root)**. No crear workflows personalizados ni mecanismos alternativos sin autorización expresa.
+- No equiparar push aceptado o HTTP 200 con despliegue actualizado: contrastar el SHA de la ejecución y los archivos públicos, especialmente `sw.js`, con el commit esperado.
 - Dominio futuro: `https://miguelodon.com`, sin `www`.
 - Hasta aprobación explícita: no crear `CNAME`, no tocar DNS y conservar `noindex` en la versión provisional.
 - Antes de cada publicación, incrementar la constante `CACHE_VERSION` de `sw.js` si cambian recursos cacheados.
@@ -47,3 +48,14 @@ Después, ejecutar `git status --short --branch`, revisar los cambios existentes
 - El fondo de portada vigente es la ilustración conceptual limpia `assets/servicios/corte-laser.webp`; no volver a usar el banner corporativo como fondo porque contiene textos y logotipos incrustados.
 - Toda interacción nueva debe disponer de foco visible, etiqueta accesible y alternativa sin movimiento.
 - Validar que no existan errores JavaScript, enlaces rotos, desbordamiento horizontal ni regresiones del service worker.
+
+## Validación y continuidad
+
+- Conservar introducción adaptativa sin logo superpuesto, títulos metálicos, ticker, servicios, WhatsApp, placa suspendida y principios escalonados; adaptar efectos sin eliminarlos y respetar movimiento reducido.
+- Logo de cabecera: `logo-header-transparent.webp`; conservar PNG original y los dos WebP anteriores. No generar variantes de identidad ni recortar proporciones.
+- Comprobar fuentes antes/después de cargar, errores JavaScript, recursos, enlaces internos, teclado y actualización/offline de la PWA bajo `/miguelodon-web/` y `/`.
+- Distinguir pruebas automatizadas, simulaciones y teléfono físico. No dar por aprobada la versión móvil hasta la comprobación del usuario en su teléfono.
+- Antes de publicar: revisar diff, `git diff --check`, recursos y resultados; actualizar documentación, commit y push a `origin/main`. Después contrastar SHA y conclusión de Pages y archivos públicos con el commit esperado mediante descarga; HTTP 200 solo no acredita despliegue.
+- Registrar resultados de despliegue en un único commit documental adicional si es necesario, y verificar también su ejecución. No perseguir el hash del propio commit documental.
+- README describe arquitectura y mantenimiento; AGENTS contiene normas permanentes; ESTADO_PROYECTO registra hechos operativos, pruebas, bloqueos y próximos pasos. Actualizarlos al comenzar si hay contexto obsoleto y al finalizar cada sesión relevante.
+- Nunca declarar implementado, verificado, sincronizado o publicado lo que no se ha comprobado. Registrar cualquier bloqueo y distinguir lo pendiente.

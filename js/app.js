@@ -79,6 +79,7 @@
     nav?.classList.remove("is-open");
     menuToggle?.setAttribute("aria-expanded", "false");
     document.body.classList.remove("menu-open");
+    [select("main"), select("footer"), select(".whatsapp-float")].forEach((el) => { el.inert = false; });
     if (restoreFocus) menuToggle?.focus();
   };
 
@@ -87,12 +88,38 @@
     menuToggle.setAttribute("aria-expanded", String(open));
     nav.classList.toggle("is-open", open);
     document.body.classList.toggle("menu-open", open);
+    [select("main"), select("footer"), select(".whatsapp-float")].forEach((el) => { el.inert = open; });
     if (open) navLinks[0]?.focus();
   });
   navLinks.forEach((link) => link.addEventListener("click", () => closeMenu()));
   doc.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && nav?.classList.contains("is-open")) closeMenu(true);
   });
+
+  matchMedia("(max-width: 68rem)").addEventListener("change", () => closeMenu());
+  doc.addEventListener("keydown", (event) => {
+    if (event.key !== "Tab" || !nav.classList.contains("is-open")) return;
+    if (event.shiftKey && doc.activeElement === menuToggle) {
+      event.preventDefault(); navLinks.at(-1).focus();
+    } else if (!event.shiftKey && doc.activeElement === navLinks.at(-1)) {
+      event.preventDefault(); menuToggle.focus();
+    }
+  });
+
+  // Medición tipográfica real: incluye Orbitron, su respaldo y el espaciado CSS.
+  const heroTitle = select(".hero__title");
+  const fitHeroTitle = () => {
+    heroTitle.style.fontSize = "";
+    const available = heroTitle.parentElement.clientWidth - 4;
+    const width = heroTitle.scrollWidth;
+    if (width > available) {
+      heroTitle.style.fontSize = `${parseFloat(getComputedStyle(heroTitle).fontSize) * available / width}px`;
+    }
+  };
+  fitHeroTitle();
+  new ResizeObserver(fitHeroTitle).observe(heroTitle.parentElement);
+  doc.fonts.ready.then(fitHeroTitle);
+  doc.fonts.addEventListener("loadingdone", fitHeroTitle);
 
   const sectionObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
@@ -124,7 +151,7 @@
   }
 
   // Mantiene los movimientos ambientales activos solo cuando aportan en pantalla.
-  const motionTargets = selectAll(".hero, .ticker, .floating-title, .plate-title, .about__plate");
+  const motionTargets = selectAll(".hero, .ticker, .floating-title, .plate-title, .about__plate, .about__principles");
   if ("IntersectionObserver" in window && !reduceMotion.matches && !previewMode) {
     const motionObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => entry.target.classList.toggle("is-in-view", entry.isIntersecting));

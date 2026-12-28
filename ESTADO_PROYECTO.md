@@ -2,90 +2,69 @@
 
 Última actualización: 28 de diciembre de 2026.
 
-## Resumen
+## Estado operativo
 
-Segunda fase de refinamiento visual completada sobre la primera versión corporativa. Se conserva la estructura y la identidad industrial, con introducción limpia, portada sin rotulación incrustada, placa corporativa 3D, títulos metálicos reforzados y control de animaciones fuera del viewport.
+- **Implementado y verificado localmente:** v1.2.0, caché `miguelodon-v1.2.0`.
+- **Publicado al redactar este registro:** v1.1.0, commit `2d81cde`, ejecución nativa `52358409422` con resultado success, verificados por API y descarga del service worker. Publicación de v1.2.0 pendiente del commit y push de esta intervención.
+- Rama activa: `main`. Remoto: `https://github.com/flamax75/miguelodon-web.git`.
+- HEAD y remoto coincidían en `2d81cde` al comenzar; último commit funcional anterior: `344c63f`.
+- Git al preparar la entrega: cambios de código/documentación y PNG/WebP de cabecera pendientes de commit. No se incluyen scripts, capturas ni dependencias de pruebas temporales.
+- GitHub Pages: **Deploy from a branch → main → / (root)**, configurado manualmente por el usuario; sin workflow personalizado.
+- URL: <https://flamax75.github.io/miguelodon-web/>.
+- `miguelodon.com` sin conectar. Se conservan `noindex, nofollow`, bloqueo de robots y ausencia de CNAME. No se modificaron DNS.
 
-## Decisiones vigentes
+## Cambios manuales recuperados
 
-- Publicación provisional en GitHub Pages desde `main`.
-- La publicación provisional está activa y responde en `https://flamax75.github.io/miguelodon-web/`.
-- GitHub Pages usa su flujo nativo `pages build and deployment` desde `main`; se retiró el workflow personalizado redundante que había fallado antes de activarse Pages.
-- El dominio `miguelodon.com` **no está conectado**.
-- La versión provisional usa `noindex, nofollow`; `robots.txt` bloquea rastreo.
-- No existe `CNAME`.
-- Rutas relativas compatibles con subruta y dominio raíz.
-- Vídeos fuera del precache inicial; el navegador solo recibe el vídeo acorde al dispositivo.
-- La intro se reproduce una vez por pestaña/sesión mediante `sessionStorage` y se omite con movimiento reducido.
-- La intro no contiene logotipo superpuesto; mantiene botón de salto, transición y selección de un único vídeo según dispositivo.
-- Fotografías de galería señaladas como “catálogo facilitado”; imágenes de servicio señaladas como ilustraciones.
-- La portada usa `assets/servicios/corte-laser.webp` como ilustración conceptual limpia; el banner con información permanece exclusivamente en Nosotros.
+El usuario cambió Pages de Actions a publicación desde rama y creó el commit vacío `2d81cde`, resolviendo el bloqueo antiguo. Comprobó mediante curl v1.1.0 y realizó pruebas Android, incluida una indicada como incógnito, que detectaron título cortado, desbordamiento y menú superpuesto. Al comenzar esta sesión había cambios en los tres documentos y un PNG nuevo sin seguimiento. Se revisó el diff y se incorporó el contexto reciente sin recuperar configuraciones antiguas.
 
-## Implementado
+## Implementado en v1.2.0
 
-- Identidad industrial futurista con paleta oficial, paneles metálicos, títulos con profundidad, líneas y barridos láser.
-- Portada refinada con fondo industrial libre de textos/logotipos incrustados y título principal con relieve metálico multicapa.
-- Placa corporativa de Nosotros sin recorte ni deformación: perspectiva, oscilación de `-5deg` a `+5deg`, inclinación horizontal, elevación, sombra dinámica, borde verde, barrido y reacción al cursor. En móvil la oscilación se reduce a `-2.2deg`/`+2.2deg`.
-- Títulos de Inicio, Nosotros, Servicios, Galería y Contacto con flotación de 4,8–5,7 s, reflejo metálico y ritmos diferenciados.
-- `IntersectionObserver` pausa hero, ticker, títulos y placa cuando quedan fuera de pantalla.
-- Marquee continuo duplicado sin salto y con control pausar/reanudar.
-- Revelado escalonado, parallax ligero, barra de progreso y navegación activa.
-- Menú móvil, foco visible, enlace de salto, escape para cerrar menús/lightbox e inert visual de la intro.
-- Galería responsive ampliable mediante `<dialog>`.
-- Botones de consulta por servicio y WhatsApp flotante.
-- Manifest, iconos 192/512/maskable, favicon, Apple Touch Icon, service worker versionado, estado offline y flujo de instalación.
-- SEO semántico, Open Graph, JSON-LD, alt text, lazy loading y archivos de migración preparados.
+- Cabecera fija negra `#0B0D0E`, línea verde y nuevo logo transparente exclusivo de cabecera. Altura móvil de 75,2 a 56,8 px (reducción del 24,5 %). Pie sin cambio de logo.
+- PNG original conservado: 2172 × 724, RGBA con alfa real, **1.213.523 bytes**. WebP de 900 × 300, alfa conservado, **76.532 bytes** (reducción del 93,7 %). Se conservan `logo-horizontal.webp` y `logo-redondo.webp`.
+- MIGUELODÓN en una sola línea, CORP debajo. Tamaño móvil conservador y ajuste por ancho medido al redimensionar y al terminar de cargar las fuentes; tipografía de escritorio preservada.
+- Eliminado el recorte horizontal global en html/body. El barrido de títulos se anima dentro de un pseudoelemento contenido; se conservan los recortes locales existentes de efectos decorativos.
+- Menú opaco bajo la cabecera, cinco opciones numeradas, scroll interno en poca altura, bloqueo del fondo e inert, Escape, ciclo de foco y cierre al cambiar al breakpoint de escritorio.
+- Tres principios metálicos independientes: elevaciones de 6/12/18 px, profundidad de 4/8/12 px y retrasos de 0/120/240 ms. Hover de conjunto en escritorio, entrada en pantalla con puntero táctil, regreso suave y alternativa estática con movimiento reducido. Textos conservados.
+- Solo se sustituyó el texto solicitado de la galería. Su atribución y fotografías reales permanecen.
+- Conservados portada conceptual limpia, vídeos, títulos metálicos, ticker, placa completa suspendida, reflejos, WhatsApp y servicios.
+- PWA v1.2.0: nuevo logo en precache, eliminación de cachés anteriores y vídeos excluidos.
 
-## Validación realizada
+## Causas medidas
 
-- HTML parseado: 32 identificadores únicos, ninguna referencia local faltante.
-- JavaScript de aplicación y service worker validados con `node --check`.
-- Manifest validado como JSON e iconos comprobados.
-- Respuesta HTTP 200 y tipos MIME correctos para HTML, CSS, JS, manifest, service worker y vídeo bajo `/miguelodon-web/`.
-- Inspección visual real con Firefox headless a 360, 390, 768, 1024, 1440 y 1920 px.
-- Medición WebDriver: sin desbordamiento horizontal a 500, 768, 1024 y 1920 px; 360/390 revisados visualmente.
-- Menú móvil, pausa de franja, apertura/cierre de galería y diez enlaces de WhatsApp comprobados.
-- Intro: solo se solicita `intro-mobile.mp4` en retrato/móvil y solo `intro-desktop.mp4` en escritorio.
-- PWA: scope correcto en `/miguelodon-web/`, service worker controlador y cachés `miguelodon-v1.1.0-static` y `miguelodon-v1.1.0-runtime` activas; los vídeos siguen excluidos.
-- Intro verificada en sesión nueva: un solo vídeo, `intro-desktop.mp4` en escritorio, `intro-mobile.mp4` en vertical, sin overlay de logotipo y cierre correcto mediante el botón de salto.
-- Animaciones verificadas: hero activo/placa pausada al inicio; hero pausado/placa activa al desplazarse a Nosotros; reacción al cursor mediante variables CSS y ciclo de placa de 7,2 s.
-- `prefers-reduced-motion` verificado en navegador: intro omitida y animaciones de placa, títulos y ticker desactivadas.
-- Desbordamiento horizontal bloqueado y medido a 500, 768, 1024 y 1920 px; 360 y 390 px revisados mediante capturas reales.
-- Revisión visual en Firefox headless de portada a 360, 390 y 1440 px, y placa completa a 1440 px.
-- URL provisional comprobada con respuesta HTTP 200 antes de publicar este refinamiento.
+1. `.plate-title::before`: el barrido antiguo terminaba con `translateX(230%)`, ancho 55 % y `animation-fill-mode: both`. Aunque transparente, su caja continuaba contribuyendo al overflow. Reproducción aislada con CSS/JS de HEAD anterior y sin el recorte global: en viewport de 390 px, scrollWidth de 615–616 px tras recorrer secciones; ocultar únicamente esos pseudoelementos lo devolvió a 390 px. La corrección mantiene el movimiento del brillo dentro de la caja.
+2. `.hero__title`: `15vw` con Orbitron producía 407,58 px de ancho a 390 px (borde derecho 430,98); el hero recortaba la palabra. Se corrigieron tamaño y medición real sin eliminar relieve ni movimiento.
+3. `.site-header.is-scrolled`: `backdrop-filter` establecía el bloque de referencia del menú fixed. Medición anterior: menú de 253,19 px de alto. Eliminado el filtro innecesario sobre fondo opaco, ahora ocupa desde y=56,8 hasta el pie del viewport.
 
-## Validación pendiente o recurrente
+## Verificado en esta intervención
 
-- Probar instalación física en Android/Chrome e instrucciones en iPhone/Safari.
-- Después de cada push: comprobar la URL pública y el estado del workflow de Pages.
-- Repetir las pruebas relevantes tras cualquier cambio visual o del service worker.
+Pruebas automatizadas con Playwright y Google Chrome headless instalado, servidor local HTTP y subruta `/miguelodon-web/`; no constituyen aprobación en teléfono físico.
 
-## Pendiente para miguelodon.com
+- Anchos **320, 360, 375, 390, 393, 412, 430, 768, 1024, 1440 y 1920 px**, altura 844 px. Horizontal **844×390 y 667×375**.
+- Cinco secciones por tamaño y tres fases de animación: **195 mediciones**, todas con scrollWidth = clientWidth. Menú abierto comprobado adicionalmente en todos los anchos móviles/tablet.
+- Título completo con Orbitron cargada; prueba a 320 px con Google Fonts bloqueado y carga posterior correcta en la misma página. Sin errores JavaScript en las pruebas registradas.
+- Capturas inspeccionadas de portada a 320, 390, 768, 1440 y 1920; menú táctil vertical/horizontal y placas de escritorio. Los otros tamaños se midieron en navegador.
+- Menú: cinco enlaces probados en cada tamaño aplicable, fondo bloqueado/restaurado, scroll interno en horizontal, foco visible, Tab y Escape. Simulación táctil a 393 px: scrollY se mantuvo exactamente en 1856 durante rueda con menú abierto.
+- Principios: matrices 3D y retrasos comprobados con hover y simulación de puntero táctil; regreso a transform none al salir. Placa suspendida running en pantalla y paused fuera; pausa/reanudación del ticker comprobada. Movimiento reducido: transformaciones desactivadas e intro omitida.
+- Imágenes cargadas sin fallos; HTML con 33 IDs únicos, cero referencias locales o anclas faltantes; diez enlaces WhatsApp presentes. Galería ampliable abierta/cerrada correctamente.
+- Vídeos: sesión nueva a 390 y 1440 px, solo vídeo móvil o escritorio respectivamente, readyState=4, cierre con Saltar. Sin logo superpuesto.
+- PWA: scope de subruta, cachés v1.2.0 static/runtime, ningún vídeo cacheado. Prueba separada bajo `/`: instalación real del worker v1.1.0, actualización a v1.2.0 y eliminación comprobada de v1.1.0 tras activación. Recarga offline correcta con logo disponible.
+- `node --check` de app y SW; manifest parseado y rutas comprobadas; `git diff --check` correcto antes de publicar.
+- Herramientas, scripts y capturas QA están en `/tmp`, fuera del repositorio. No se añadieron dependencias al sitio ni build.
 
-1. Aprobación visual y de contenido del propietario.
-2. Confirmar URL oficial de Facebook y días de apertura, si se desean publicar.
-3. Ejecutar el procedimiento de migración documentado en `README.md`.
-4. Configurar GitHub Pages con dominio personalizado y luego DNS (acción humana/expresamente autorizada en una sesión futura).
-5. Retirar el bloqueo de indexación, actualizar URLs SEO a dominio definitivo y enviar sitemap.
-6. Validar HTTPS, Search Console, Lighthouse y PWA ya bajo el dominio final.
+## Investigación de AGENTS.md en /status
 
-## Estado de publicación provisional
+Se verificó la raíz real `/home/flamax75/Escritorio/miguelodon-web`, el nombre exacto y contenido no vacío de AGENTS.md, sin AGENTS.override.md local ni global. No se detectaron ajustes project_doc en la configuración consultada y no se cambió configuración global.
 
-Sin bloqueo conocido. La URL pública responde correctamente. Tras cada `push`, verificar que el flujo nativo `pages build and deployment` finaliza con éxito y que la versión pública sirve `miguelodon-v1.1.0`.
+La [documentación oficial de Codex](https://learn.chatgpt.com/docs/agent-configuration/agents-md) indica que la cadena de instrucciones se descubre al iniciar la sesión y recomienda reiniciar desde el directorio correcto si aparece obsoleta. El indicador `Agents.md: none` no se pudo reproducir desde esta interfaz; una sesión iniciada antes de crear el archivo es una explicación compatible, no una causa demostrada. Aquí las instrucciones se recibieron y los tres archivos se leyeron íntegramente. Pendiente comprobar `/status` en una nueva sesión local si persiste el indicador.
 
-## Riesgos conocidos
+## Pendiente y límites
 
-- Google Fonts requiere conexión; las fuentes de sistema evitan bloqueo y conservan legibilidad offline.
-- Los recortes de galería tienen resolución original de 201×201, por lo que la ampliación es deliberadamente contenida.
-- La disponibilidad exacta de instalación PWA depende del navegador y sistema operativo.
+- Publicar v1.2.0 y registrar SHA, ejecución y comparación de archivos públicos; verificar también el commit documental posterior.
+- **Aprobación móvil pendiente del usuario en su Android físico**, incluyendo navegación, giro, menú, desplazamiento y nueva caché. No dar por aprobada por estas simulaciones.
+- Instalación física Android e iPhone/Safari pendientes. No se ha realizado una auditoría completa en otros motores ni Lighthouse en esta intervención.
+- Google Fonts depende de conexión; el respaldo local sigue siendo legible. Galería con originales de 201×201: ampliación deliberadamente contenida.
+- Tras aprobación visual/contenido: confirmar enlace de Facebook y días si se desean publicar; conectar dominio solo con autorización expresa siguiendo README y validar HTTPS/SEO/PWA en destino.
 
-## Registro de publicación
+## Responsabilidad de los documentos
 
-- Commit inicial del repositorio: `e58ae0d`.
-- Publicación automatizada: workflow oficial de GitHub Pages activado para cada `push` a `main`.
-- Commit de esta primera versión: se identifica mediante `git log -1`.
-- Primer commit funcional publicado: `405f164`.
-- Los dos primeros intentos del workflow personalizado fallaron antes de habilitar Pages; se conservan solo como historial remoto.
-- Primera publicación correcta: flujo nativo `pages build and deployment` para `c5e4625`, ejecución `52349973340`.
-- El workflow personalizado redundante se retiró en la segunda fase para evitar dobles ejecuciones.
-- URL provisional: activa y comprobada con HTTP 200.
+README describe funcionamiento y mantenimiento; AGENTS fija normas permanentes; este archivo registra estado, evidencias y próximos pasos. Los resultados históricos se sustituyen por resultados actuales, sin presentar intenciones como hechos.
