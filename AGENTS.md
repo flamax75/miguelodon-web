@@ -30,6 +30,7 @@ Después, ejecutar `git status --short --branch`, revisar los cambios existentes
 
 - Rama principal y de Pages: `main`.
 - Provisional: `https://flamax75.github.io/miguelodon-web/`.
+- La publicación vigente usa el flujo nativo de GitHub Pages `pages build and deployment` desde `main`; no recrear `.github/workflows/pages.yml` ni añadir un segundo mecanismo salvo cambio deliberado de configuración.
 - Dominio futuro: `https://miguelodon.com`, sin `www`.
 - Hasta aprobación explícita: no crear `CNAME`, no tocar DNS y conservar `noindex` en la versión provisional.
 - Antes de cada publicación, incrementar la constante `CACHE_VERSION` de `sw.js` si cambian recursos cacheados.
@@ -41,5 +42,8 @@ Después, ejecutar `git status --short --branch`, revisar los cambios existentes
 - Assets web únicos en `assets/`; las fuentes originales excluidas por `.gitignore` se conservan solo localmente.
 - Usar nombres de archivos en minúsculas y kebab-case.
 - Evitar animaciones de propiedades que disparen layout; preferir `transform` y `opacity`.
+- Mantener la clase `is-in-view` y `IntersectionObserver` para pausar títulos, ticker, hero y placa corporativa fuera de pantalla.
+- La placa de Nosotros debe conservar la imagen completa (`height: auto`/`object-fit: contain`), rotación vertical limitada y amplitud reducida en móvil.
+- El fondo de portada vigente es la ilustración conceptual limpia `assets/servicios/corte-laser.webp`; no volver a usar el banner corporativo como fondo porque contiene textos y logotipos incrustados.
 - Toda interacción nueva debe disponer de foco visible, etiqueta accesible y alternativa sin movimiento.
 - Validar que no existan errores JavaScript, enlaces rotos, desbordamiento horizontal ni regresiones del service worker.

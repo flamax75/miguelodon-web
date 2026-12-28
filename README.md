@@ -5,8 +5,8 @@ Sitio corporativo estático de **MIGUELODÓN CORP**, desarrollado por **Flamax M
 ## Estado y publicación
 
 - Rama de publicación: `main`.
-- Despliegue automático: `.github/workflows/pages.yml` mediante las acciones oficiales de GitHub Pages.
-- Publicación provisional prevista: <https://flamax75.github.io/miguelodon-web/>.
+- Despliegue automático: GitHub Pages publica la raíz de `main` mediante su flujo nativo `pages build and deployment`; no se mantiene un workflow personalizado redundante.
+- Publicación provisional activa: <https://flamax75.github.io/miguelodon-web/>.
 - Dominio definitivo reservado: `https://miguelodon.com` (todavía no conectado).
 - La versión provisional incluye `noindex, nofollow`; no existe archivo `CNAME` y no se debe crear hasta aprobar la migración.
 - Consulta [ESTADO_PROYECTO.md](ESTADO_PROYECTO.md) para el estado operativo y los pasos pendientes.
@@ -50,14 +50,22 @@ python3 -m http.server 8080
 
 Abrir `http://localhost:8080/`. El service worker no se registra en `file://`.
 
-Cada `push` a `main` ejecuta el workflow de Pages. La primera vez, el repositorio debe tener seleccionada la fuente **GitHub Actions** en `Settings → Pages`; si ya está activa, el despliegue no requiere intervención.
+Cada `push` a `main` activa la publicación configurada de GitHub Pages. No añadir otro workflow de despliegue salvo que se cambie deliberadamente el mecanismo en `Settings → Pages`.
 
 ## Contenido y recursos
 
 - Las fotografías cuadradas de `assets/galeria/` proceden del catálogo real facilitado.
-- Las imágenes de `assets/servicios/` y el banner industrial son ilustraciones y se identifican como tales en la interfaz.
+- Las imágenes de `assets/servicios/` y el banner industrial son ilustraciones y se identifican como tales en la interfaz. La portada usa `assets/servicios/corte-laser.webp` como fondo conceptual limpio, sin textos o logotipos incrustados.
 - No se afirman años, certificaciones, maquinaria, métricas ni capacidades no proporcionadas.
 - Orbitron y Montserrat se solicitan desde Google Fonts; existen fuentes de sistema de respaldo.
+
+## Sistema visual vigente
+
+- La introducción reproduce un único vídeo adaptado al dispositivo, sin logotipos superpuestos, y conserva el salto y la transición cinematográfica.
+- Los títulos principales usan relieve metálico multicapa, reflejos y oscilaciones con ritmos diferenciados.
+- El banner corporativo de Nosotros se presenta completo como placa suspendida 3D, con oscilación limitada, barrido luminoso y respuesta sutil al cursor.
+- Las animaciones ambientales se pausan fuera del viewport y se desactivan con `prefers-reduced-motion`; en móvil se reduce la amplitud 3D.
+- La versión de caché vigente es `miguelodon-v1.1.0`; los vídeos continúan fuera del precache inicial.
 
 ## Migración posterior a miguelodon.com
 

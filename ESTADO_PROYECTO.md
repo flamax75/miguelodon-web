@@ -4,23 +4,30 @@
 
 ## Resumen
 
-Primera versión corporativa completa implementada en estático. Incluye introducción cinematográfica adaptativa, navegación accesible, portada, nosotros, seis servicios con WhatsApp, galería con lightbox, contacto, animaciones, responsive design, SEO provisional y PWA.
+Segunda fase de refinamiento visual completada sobre la primera versión corporativa. Se conserva la estructura y la identidad industrial, con introducción limpia, portada sin rotulación incrustada, placa corporativa 3D, títulos metálicos reforzados y control de animaciones fuera del viewport.
 
 ## Decisiones vigentes
 
 - Publicación provisional en GitHub Pages desde `main`.
-- El código está en `main`, pero Pages todavía no está habilitado en Settings; la URL provisional devuelve 404 hasta completar esa acción autenticada.
+- La publicación provisional está activa y responde en `https://flamax75.github.io/miguelodon-web/`.
+- GitHub Pages usa su flujo nativo `pages build and deployment` desde `main`; se retiró el workflow personalizado redundante que había fallado antes de activarse Pages.
 - El dominio `miguelodon.com` **no está conectado**.
 - La versión provisional usa `noindex, nofollow`; `robots.txt` bloquea rastreo.
 - No existe `CNAME`.
 - Rutas relativas compatibles con subruta y dominio raíz.
 - Vídeos fuera del precache inicial; el navegador solo recibe el vídeo acorde al dispositivo.
 - La intro se reproduce una vez por pestaña/sesión mediante `sessionStorage` y se omite con movimiento reducido.
+- La intro no contiene logotipo superpuesto; mantiene botón de salto, transición y selección de un único vídeo según dispositivo.
 - Fotografías de galería señaladas como “catálogo facilitado”; imágenes de servicio señaladas como ilustraciones.
+- La portada usa `assets/servicios/corte-laser.webp` como ilustración conceptual limpia; el banner con información permanece exclusivamente en Nosotros.
 
 ## Implementado
 
 - Identidad industrial futurista con paleta oficial, paneles metálicos, títulos con profundidad, líneas y barridos láser.
+- Portada refinada con fondo industrial libre de textos/logotipos incrustados y título principal con relieve metálico multicapa.
+- Placa corporativa de Nosotros sin recorte ni deformación: perspectiva, oscilación de `-5deg` a `+5deg`, inclinación horizontal, elevación, sombra dinámica, borde verde, barrido y reacción al cursor. En móvil la oscilación se reduce a `-2.2deg`/`+2.2deg`.
+- Títulos de Inicio, Nosotros, Servicios, Galería y Contacto con flotación de 4,8–5,7 s, reflejo metálico y ritmos diferenciados.
+- `IntersectionObserver` pausa hero, ticker, títulos y placa cuando quedan fuera de pantalla.
 - Marquee continuo duplicado sin salto y con control pausar/reanudar.
 - Revelado escalonado, parallax ligero, barra de progreso y navegación activa.
 - Menú móvil, foco visible, enlace de salto, escape para cerrar menús/lightbox e inert visual de la intro.
@@ -39,8 +46,13 @@ Primera versión corporativa completa implementada en estático. Incluye introdu
 - Medición WebDriver: sin desbordamiento horizontal a 500, 768, 1024 y 1920 px; 360/390 revisados visualmente.
 - Menú móvil, pausa de franja, apertura/cierre de galería y diez enlaces de WhatsApp comprobados.
 - Intro: solo se solicita `intro-mobile.mp4` en retrato/móvil y solo `intro-desktop.mp4` en escritorio.
-- PWA: scope correcto en `/miguelodon-web/`, service worker controlador, caché `miguelodon-v1.0.1-static` activa y HTML/CSS disponibles offline.
-- Repetición posterior a la corrección del service worker sin errores JavaScript propios.
+- PWA: scope correcto en `/miguelodon-web/`, service worker controlador y cachés `miguelodon-v1.1.0-static` y `miguelodon-v1.1.0-runtime` activas; los vídeos siguen excluidos.
+- Intro verificada en sesión nueva: un solo vídeo, `intro-desktop.mp4` en escritorio, `intro-mobile.mp4` en vertical, sin overlay de logotipo y cierre correcto mediante el botón de salto.
+- Animaciones verificadas: hero activo/placa pausada al inicio; hero pausado/placa activa al desplazarse a Nosotros; reacción al cursor mediante variables CSS y ciclo de placa de 7,2 s.
+- `prefers-reduced-motion` verificado en navegador: intro omitida y animaciones de placa, títulos y ticker desactivadas.
+- Desbordamiento horizontal bloqueado y medido a 500, 768, 1024 y 1920 px; 360 y 390 px revisados mediante capturas reales.
+- Revisión visual en Firefox headless de portada a 360, 390 y 1440 px, y placa completa a 1440 px.
+- URL provisional comprobada con respuesta HTTP 200 antes de publicar este refinamiento.
 
 ## Validación pendiente o recurrente
 
@@ -57,18 +69,9 @@ Primera versión corporativa completa implementada en estático. Incluye introdu
 5. Retirar el bloqueo de indexación, actualizar URLs SEO a dominio definitivo y enviar sitemap.
 6. Validar HTTPS, Search Console, Lighthouse y PWA ya bajo el dominio final.
 
-## Bloqueo actual de publicación provisional
+## Estado de publicación provisional
 
-El workflow remoto `Publicar en GitHub Pages` se ejecutó para el commit `405f164`, pero GitHub detuvo el paso `Configurar GitHub Pages` con `Get Pages site failed`: el repositorio todavía no tiene Pages habilitado con fuente GitHub Actions.
-
-Intervención requerida del propietario:
-
-1. Abrir `https://github.com/flamax75/miguelodon-web/settings/pages` con una sesión autorizada.
-2. En **Build and deployment → Source**, seleccionar **GitHub Actions**.
-3. Reejecutar el workflow fallido o realizar un nuevo push a `main`.
-4. Verificar `https://flamax75.github.io/miguelodon-web/`.
-
-No se requiere cambiar código, crear `CNAME` ni modificar DNS para resolver este bloqueo.
+Sin bloqueo conocido. La URL pública responde correctamente. Tras cada `push`, verificar que el flujo nativo `pages build and deployment` finaliza con éxito y que la versión pública sirve `miguelodon-v1.1.0`.
 
 ## Riesgos conocidos
 
@@ -82,5 +85,7 @@ No se requiere cambiar código, crear `CNAME` ni modificar DNS para resolver est
 - Publicación automatizada: workflow oficial de GitHub Pages activado para cada `push` a `main`.
 - Commit de esta primera versión: se identifica mediante `git log -1`.
 - Primer commit funcional publicado: `405f164`.
-- Primer workflow: fallido exclusivamente porque Pages no está habilitado en Settings.
-- URL provisional: comprobada; actualmente responde 404 hasta habilitar Pages.
+- Los dos primeros intentos del workflow personalizado fallaron antes de habilitar Pages; se conservan solo como historial remoto.
+- Primera publicación correcta: flujo nativo `pages build and deployment` para `c5e4625`, ejecución `52349973340`.
+- El workflow personalizado redundante se retiró en la segunda fase para evitar dobles ejecuciones.
+- URL provisional: activa y comprobada con HTTP 200.

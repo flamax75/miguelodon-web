@@ -1,4 +1,4 @@
-const CACHE_VERSION = "miguelodon-v1.0.1";
+const CACHE_VERSION = "miguelodon-v1.1.0";
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 const BASE = new URL("./", self.location.href);
@@ -17,7 +17,7 @@ const PRECACHE = [
   "assets/icons/icon-maskable-512.png",
   "assets/icons/apple-touch-icon.png",
   "assets/logos/logo-horizontal.webp",
-  "assets/branding/banner-industrial.webp"
+  "assets/servicios/corte-laser.webp"
 ].map((path) => new URL(path, BASE).href);
 
 self.addEventListener("install", (event) => {

@@ -123,6 +123,40 @@
     selectAll(".reveal, .plate-title").forEach((element) => element.classList.add("is-visible"));
   }
 
+  // Mantiene los movimientos ambientales activos solo cuando aportan en pantalla.
+  const motionTargets = selectAll(".hero, .ticker, .floating-title, .plate-title, .about__plate");
+  if ("IntersectionObserver" in window && !reduceMotion.matches && !previewMode) {
+    const motionObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => entry.target.classList.toggle("is-in-view", entry.isIntersecting));
+    }, { threshold: .04, rootMargin: "12% 0px" });
+    motionTargets.forEach((element) => motionObserver.observe(element));
+  } else {
+    motionTargets.forEach((element) => element.classList.add("is-in-view"));
+  }
+
+  // La placa corporativa responde al cursor sin recalcular el layout ni alterar la imagen.
+  const industrialPlate = select("[data-industrial-plate]");
+  const precisePointer = matchMedia("(hover: hover) and (pointer: fine)");
+  if (industrialPlate && precisePointer.matches && !reduceMotion.matches) {
+    let plateFrame;
+    const resetPlatePointer = () => {
+      cancelAnimationFrame(plateFrame);
+      industrialPlate.style.setProperty("--pointer-x", "0deg");
+      industrialPlate.style.setProperty("--pointer-y", "0deg");
+    };
+    industrialPlate.addEventListener("pointermove", (event) => {
+      const bounds = industrialPlate.getBoundingClientRect();
+      const pointerX = ((event.clientX - bounds.left) / bounds.width - .5) * 4.4;
+      const pointerY = (.5 - (event.clientY - bounds.top) / bounds.height) * 2.4;
+      cancelAnimationFrame(plateFrame);
+      plateFrame = requestAnimationFrame(() => {
+        industrialPlate.style.setProperty("--pointer-x", `${pointerX.toFixed(2)}deg`);
+        industrialPlate.style.setProperty("--pointer-y", `${pointerY.toFixed(2)}deg`);
+      });
+    }, { passive: true });
+    industrialPlate.addEventListener("pointerleave", resetPlatePointer, { passive: true });
+  }
+
   // Progreso, cabecera y parallax en un único frame.
   const progressBar = select("#scroll-progress-bar");
   const parallaxItems = selectAll("[data-parallax]");

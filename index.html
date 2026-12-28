@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Orbitron:wght@500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="preload" href="assets/branding/banner-industrial.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="assets/servicios/corte-laser.webp" as="image" fetchpriority="high">
   <link rel="stylesheet" href="css/styles.css">
   <script>document.documentElement.classList.replace('no-js','js');</script>
   <script type="application/ld+json">
@@ -63,9 +63,7 @@
     <div class="intro__fallback" aria-hidden="true"></div>
     <video id="intro-video" class="intro__video" muted playsinline preload="metadata" aria-label="Introducción visual industrial"></video>
     <div class="intro__shade" aria-hidden="true"></div>
-    <img class="intro__logo" src="assets/logos/logo-horizontal.webp" alt="MIGUELODÓN CORP" width="850" height="340">
     <button class="intro__skip" id="intro-skip" type="button">Saltar introducción</button>
-    <span class="intro__status">SISTEMA // INICIANDO</span>
   </section>
 
   <header class="site-header" id="site-header">
@@ -128,10 +126,13 @@
           <p>MIGUELODÓN CORP integra transformación metálica, tecnología láser y fabricación personalizada para responder a proyectos que requieren atención al detalle y una ejecución cuidada.</p>
           <p>Trabajamos desde la necesidad concreta de cada cliente: interpretamos el diseño, definimos la solución y acompañamos la consulta con comunicación directa.</p>
         </div>
-        <figure class="about__visual reveal">
-          <img src="assets/branding/banner-industrial.webp" alt="Ilustración conceptual de fabricación metálica con tecnología láser" width="1672" height="941" loading="lazy" decoding="async">
-          <figcaption>Visual conceptual // tecnología y metal</figcaption>
-          <span class="corner corner--tl" aria-hidden="true"></span><span class="corner corner--br" aria-hidden="true"></span>
+        <figure class="about__visual reveal" aria-labelledby="corporate-plate-caption">
+          <div class="about__plate" data-industrial-plate>
+            <img src="assets/branding/banner-industrial.webp" alt="Banner corporativo completo de MIGUELODÓN CORP con servicios y muestras visuales" width="1672" height="941" loading="lazy" decoding="async">
+            <span class="about__plate-sheen" aria-hidden="true"></span>
+            <figcaption id="corporate-plate-caption">Placa corporativa // visual conceptual</figcaption>
+            <span class="corner corner--tl" aria-hidden="true"></span><span class="corner corner--br" aria-hidden="true"></span>
+          </div>
         </figure>
         <div class="about__principles reveal" aria-label="Principios de trabajo">
           <article><span>01</span><h3>Precisión</h3><p>Atención rigurosa a formas, detalles y acabados.</p></article>
