@@ -6,6 +6,11 @@
 
 ## Ajuste v1.2.2
 
+## Ajuste v1.2.3
+
+- Eliminado únicamente el texto de la placa corporativa; imagen, marco y animación permanecen intactos.
+- Caché preparada como `miguelodon-v1.2.3`; publicación pendiente de esta modificación.
+
 - Footer actualizado con el texto legal solicitado y enlace externo a Flamax Media con apertura en nueva pestaña y `rel="noopener noreferrer"`.
 - Caché preparada como `miguelodon-v1.2.2`; publicación pendiente de esta modificación.
 
