@@ -9,6 +9,7 @@ Primera versión corporativa completa implementada en estático. Incluye introdu
 ## Decisiones vigentes
 
 - Publicación provisional en GitHub Pages desde `main`.
+- El código está en `main`, pero Pages todavía no está habilitado en Settings; la URL provisional devuelve 404 hasta completar esa acción autenticada.
 - El dominio `miguelodon.com` **no está conectado**.
 - La versión provisional usa `noindex, nofollow`; `robots.txt` bloquea rastreo.
 - No existe `CNAME`.
@@ -56,6 +57,19 @@ Primera versión corporativa completa implementada en estático. Incluye introdu
 5. Retirar el bloqueo de indexación, actualizar URLs SEO a dominio definitivo y enviar sitemap.
 6. Validar HTTPS, Search Console, Lighthouse y PWA ya bajo el dominio final.
 
+## Bloqueo actual de publicación provisional
+
+El workflow remoto `Publicar en GitHub Pages` se ejecutó para el commit `405f164`, pero GitHub detuvo el paso `Configurar GitHub Pages` con `Get Pages site failed`: el repositorio todavía no tiene Pages habilitado con fuente GitHub Actions.
+
+Intervención requerida del propietario:
+
+1. Abrir `https://github.com/flamax75/miguelodon-web/settings/pages` con una sesión autorizada.
+2. En **Build and deployment → Source**, seleccionar **GitHub Actions**.
+3. Reejecutar el workflow fallido o realizar un nuevo push a `main`.
+4. Verificar `https://flamax75.github.io/miguelodon-web/`.
+
+No se requiere cambiar código, crear `CNAME` ni modificar DNS para resolver este bloqueo.
+
 ## Riesgos conocidos
 
 - Google Fonts requiere conexión; las fuentes de sistema evitan bloqueo y conservan legibilidad offline.
@@ -67,4 +81,6 @@ Primera versión corporativa completa implementada en estático. Incluye introdu
 - Commit inicial del repositorio: `e58ae0d`.
 - Publicación automatizada: workflow oficial de GitHub Pages activado para cada `push` a `main`.
 - Commit de esta primera versión: se identifica mediante `git log -1`.
-- URL provisional: pendiente de activar/comprobar.
+- Primer commit funcional publicado: `405f164`.
+- Primer workflow: fallido exclusivamente porque Pages no está habilitado en Settings.
+- URL provisional: comprobada; actualmente responde 404 hasta habilitar Pages.
