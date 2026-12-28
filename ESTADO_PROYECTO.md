@@ -5,10 +5,10 @@
 ## Estado operativo
 
 - **Implementado y verificado localmente:** v1.2.0, caché `miguelodon-v1.2.0`.
-- **Publicado al redactar este registro:** v1.1.0, commit `2d81cde`, ejecución nativa `52358409422` con resultado success, verificados por API y descarga del service worker. Publicación de v1.2.0 pendiente del commit y push de esta intervención.
+- **Publicado y verificado:** v1.2.0, commit funcional `1ff2633`, ejecución nativa [52384522080](https://github.com/flamax75/miguelodon-web/actions/runs/52384522080), completed/success. Descarga mediante curl: HTML, CSS, JS, SW y logo coinciden byte a byte con el commit. SW público: `miguelodon-v1.2.0`.
 - Rama activa: `main`. Remoto: `https://github.com/flamax75/miguelodon-web.git`.
 - HEAD y remoto coincidían en `2d81cde` al comenzar; último commit funcional anterior: `344c63f`.
-- Git al preparar la entrega: cambios de código/documentación y PNG/WebP de cabecera pendientes de commit. No se incluyen scripts, capturas ni dependencias de pruebas temporales.
+- Git tras el commit funcional y push: limpio y sincronizado con origin/main en `1ff2633`. Este registro se guarda en un commit documental adicional; comprobar su resultado mediante el historial de Pages. No se incluyen scripts, capturas ni dependencias de pruebas temporales.
 - GitHub Pages: **Deploy from a branch → main → / (root)**, configurado manualmente por el usuario; sin workflow personalizado.
 - URL: <https://flamax75.github.io/miguelodon-web/>.
 - `miguelodon.com` sin conectar. Se conservan `noindex, nofollow`, bloqueo de robots y ausencia de CNAME. No se modificaron DNS.
@@ -59,7 +59,7 @@ La [documentación oficial de Codex](https://learn.chatgpt.com/docs/agent-config
 
 ## Pendiente y límites
 
-- Publicar v1.2.0 y registrar SHA, ejecución y comparación de archivos públicos; verificar también el commit documental posterior.
+- Verificación del despliegue funcional v1.2.0 completada. Al cerrar la sesión se verificará la ejecución del commit documental posterior y se informará en la entrega; no se creará otro commit para registrar su propio SHA.
 - **Aprobación móvil pendiente del usuario en su Android físico**, incluyendo navegación, giro, menú, desplazamiento y nueva caché. No dar por aprobada por estas simulaciones.
 - Instalación física Android e iPhone/Safari pendientes. No se ha realizado una auditoría completa en otros motores ni Lighthouse en esta intervención.
 - Google Fonts depende de conexión; el respaldo local sigue siendo legible. Galería con originales de 201×201: ampliación deliberadamente contenida.
@@ -68,3 +68,9 @@ La [documentación oficial de Codex](https://learn.chatgpt.com/docs/agent-config
 ## Responsabilidad de los documentos
 
 README describe funcionamiento y mantenimiento; AGENTS fija normas permanentes; este archivo registra estado, evidencias y próximos pasos. Los resultados históricos se sustituyen por resultados actuales, sin presentar intenciones como hechos.
+
+## Registro de publicación de esta intervención
+
+- `1ff2633` — `feat: refinar cabecera y responsive con placas 3D v1.2.0`; commit y push a origin/main realizados.
+- Pages `52384522080`: success para el SHA funcional. Comprobados archivos públicos y caché v1.2.0; mecanismo de publicación conservado. Prueba adicional en Chrome sobre la URL pública a 390 px: scrollWidth/clientWidth 390/390, título completo, menú hacia Contacto correcto, cero errores JS y ambas cachés v1.2.0.
+- README, AGENTS y este estado actualizados al inicio y al cierre con sus responsabilidades separadas. Un único commit documental posterior registra el despliegue funcional; su hash se consulta en Git sin autorreferencias.
