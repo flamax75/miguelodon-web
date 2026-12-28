@@ -1,0 +1,24 @@
+{
+  "id": "./",
+  "name": "MIGUELODÓN CORP",
+  "short_name": "MIGUELODÓN",
+  "description": "Transformación metálica, corte, plegado, soldadura y grabado láser en Santa Cruz de la Sierra.",
+  "lang": "es-BO",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0B0D0E",
+  "theme_color": "#0B0D0E",
+  "categories": ["business", "productivity"],
+  "icons": [
+    {"src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Ver servicios", "short_name": "Servicios", "url": "./#servicios"},
+    {"name": "Contactar", "short_name": "Contacto", "url": "./#contacto"}
+  ]
+}

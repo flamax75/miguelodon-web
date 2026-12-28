@@ -1,0 +1,11 @@
+# Material fuente conservado localmente; la web publica solo assets organizados.
+miguelodon_assets_web/
+miguelodon_assets_web.zip
+intro-desktop (1).mp4
+intro-mobile (1).mp4
+
+# Archivos de sistema y pruebas locales
+.DS_Store
+Thumbs.db
+*.log
+screenshots/
