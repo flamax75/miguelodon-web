@@ -4,6 +4,11 @@
 
 ## Estado operativo v1.2.1
 
+## Ajuste v1.2.2
+
+- Footer actualizado con el texto legal solicitado y enlace externo a Flamax Media con apertura en nueva pestaña y `rel="noopener noreferrer"`.
+- Caché preparada como `miguelodon-v1.2.2`; publicación pendiente de esta modificación.
+
 - **Implementado, verificado y publicado:** v1.2.1, caché `miguelodon-v1.2.1`. Último commit funcional `baaa19e`, sincronizado con origin/main. Pages [52388473972](https://github.com/flamax75/miguelodon-web/actions/runs/52388473972): completed/success para ese SHA.
 - **Publicado y verificado anteriormente:** v1.2.0, funcional `1ff2633` y documental `7153e95`; ejecuciones `52384522080` y `52384812066`, success.
 - Inicio de esta intervención: Git limpio, HEAD y remoto comprobados en `7153e95`. Rama `main`, remoto `https://github.com/flamax75/miguelodon-web.git`.
