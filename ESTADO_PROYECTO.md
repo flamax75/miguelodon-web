@@ -4,7 +4,7 @@
 
 ## Estado operativo v1.2.1
 
-- **Implementado y verificado localmente:** v1.2.1, caché `miguelodon-v1.2.1`. Pendiente commit/push y verificación pública al redactar este registro.
+- **Implementado, verificado y publicado:** v1.2.1, caché `miguelodon-v1.2.1`. Último commit funcional `baaa19e`, sincronizado con origin/main. Pages [52388473972](https://github.com/flamax75/miguelodon-web/actions/runs/52388473972): completed/success para ese SHA.
 - **Publicado y verificado anteriormente:** v1.2.0, funcional `1ff2633` y documental `7153e95`; ejecuciones `52384522080` y `52384812066`, success.
 - Inicio de esta intervención: Git limpio, HEAD y remoto comprobados en `7153e95`. Rama `main`, remoto `https://github.com/flamax75/miguelodon-web.git`.
 - GitHub Pages: **Deploy from a branch → main → / (root)**. URL: <https://flamax75.github.io/miguelodon-web/>. Sin workflows personalizados.
@@ -27,7 +27,7 @@
 Pruebas específicas con Playwright/Chrome headless, sin repetir la matriz completa de v1.2.0 ni añadir dependencias de producción:
 
 - Intro en primera carga aun con la antigua clave de sesión presente; nueva reproducción al recargar; ausencia de repetición por hashes, menú y eventos de retorno a la página.
-- Reproducción real hasta ended y cierre mediante Saltar; banner solo después de cerrar la intro. Recursos móvil/escritorio seleccionados según viewport.
+- Reproducción real hasta ended y cierre mediante Saltar; banner solo después de cerrar la intro. Evento ended nativo de escritorio registrado tras los 8,1 segundos completos del archivo. Recursos móvil/escritorio seleccionados según viewport.
 - `beforeinstallprompt`, prompt y `appinstalled` simulados: botón funcional, ocultación tras instalación; cierre y «Ahora no» persistentes durante la sesión, incluido evento de instalación recibido después del cierre.
 - Simulaciones Android/iPhone y standalone (señal navigator.standalone), instrucciones alternativas sin botón nativo, movimiento reducido. Esto no equivale a instalación física.
 - Vídeo abortado, autoplay rechazado y play sin progreso: portada liberada, main sin inert y aviso disponible.
@@ -36,9 +36,16 @@ Pruebas específicas con Playwright/Chrome headless, sin repetir la matriz compl
 - Botón de salto: ancho/alto visual equivalentes al 81,1 % del anterior en móvil y escritorio; área táctil computada de 48 px y clic fuera de la caja visual comprobado. Fallo de prompt nativo vuelve a instrucciones; cierre operativo con sessionStorage bloqueado. Sin errores JS en estas comprobaciones.
 - Pruebas restantes bajo `/miguelodon-web/`, verificaciones sintácticas de app/SW y diff. Scripts y capturas exclusivamente en `/tmp`.
 
+## Publicación v1.2.1
+
+- `baaa19e` — `feat: ajustar instalacion PWA e intro por carga v1.2.1`; commit/push realizados después de las pruebas.
+- Ejecución nativa `52388473972`: success. HTML, CSS, JS, SW y logo público comparados byte a byte mediante curl con el commit; SW público confirmado en `miguelodon-v1.2.1`.
+- Git limpio y sincronizado tras el commit funcional. Este registro se incorpora en un único commit documental posterior; verificar también su ejecución de Pages al cerrar.
+- README actualizado con funcionamiento técnico; AGENTS revisado y reforzada la regla permanente de respetar el diseño aprobado; ESTADO_PROYECTO distingue resultados actuales e historial. Sin archivos temporales ni modificaciones de recursos ajenos al alcance.
+
 ## Pendiente v1.2.1
 
-- Commit/push y despliegue público verificado, con comparación de archivos y curl del SW.
+- Despliegue funcional completado. El commit documental de cierre se verificará tras sincronizarlo; su resultado se comunicará en la entrega sin crear una cadena de commits autorreferentes.
 - Instalación nativa y experiencia de arranque/retorno en Android físico e iPhone/iPad Safari. Eventos nativos de instalación probados mediante simulación; no se afirma instalación real.
 - Revisión humana del nuevo banner y botón. Diseño general anterior ya aprobado.
 
