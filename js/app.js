@@ -9,6 +9,12 @@
   const selectAll = (selector, context = doc) => [...context.querySelectorAll(selector)];
 
   const worksVideo = select(".works video");
+  const bannerVideo = select(".about__plate video");
+  if (reduceMotion.matches) {
+    bannerVideo.autoplay = false;
+    bannerVideo.pause();
+  }
+
   if (reduceMotion.matches) {
     worksVideo.autoplay = false;
     worksVideo.pause();
