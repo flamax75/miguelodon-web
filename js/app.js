@@ -8,6 +8,12 @@
   const select = (selector, context = doc) => context.querySelector(selector);
   const selectAll = (selector, context = doc) => [...context.querySelectorAll(selector)];
 
+  const worksVideo = select(".works video");
+  if (reduceMotion.matches) {
+    worksVideo.autoplay = false;
+    worksVideo.pause();
+  }
+
   // Introducción: una vez por carga completa, un solo vídeo según el dispositivo.
   const intro = select("#intro");
   const introVideo = select("#intro-video");
