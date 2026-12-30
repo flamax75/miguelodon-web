@@ -1,6 +1,14 @@
 # Estado del proyecto — MIGUELODÓN CORP
 
-Última actualización: 28 de diciembre de 2026.
+Última actualización: 30 de diciembre de 2026.
+
+## Ajuste v1.2.6
+
+- Inicio en main y origin/main con el vídeo de presentación de dc4c3a1. En Nosotros, la placa precede al encabezado 02 y al texto. Caché `miguelodon-v1.2.6`.
+- Chrome automatizado confirmó el orden, las dimensiones y la ausencia de desbordamiento horizontal en los 11 anchos de AGENTS y a 667 × 375. Recarga offline comprobada en la raíz. Pendiente revisión en teléfono físico.
+- Publicación pendiente de verificar en Pages.
+
+## Historial
 
 ## Estado operativo v1.2.1
 

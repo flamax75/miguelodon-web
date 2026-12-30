@@ -64,9 +64,9 @@ Cada push a `main` activa el mecanismo nativo de Pages. No crear mecanismos alte
 
 - La introducción reproduce un único vídeo adaptado al dispositivo por cada carga completa (también al recargar o iniciar la PWA de nuevo), sin logotipos superpuestos. No se repite por navegación interna ni por recuperar la app en segundo plano. Respeta movimiento reducido; los fallos de reproducción y la ausencia de progreso liberan la portada.
 - Los títulos principales usan relieve metálico multicapa, reflejos y oscilaciones con ritmos diferenciados.
-- El banner corporativo de Nosotros se presenta completo como placa suspendida 3D, con oscilación limitada, barrido luminoso y respuesta sutil al cursor.
+- En Nosotros, el vídeo de presentación aparece primero en la placa suspendida 3D, seguido de «02 // NÚCLEO INDUSTRIAL», «Metal, tecnología y visión» y sus textos. La placa conserva la oscilación limitada, el barrido luminoso y la respuesta sutil al cursor. El vídeo se reproduce en bucle sin sonido y usa la ilustración corporativa como póster.
 - Las animaciones ambientales se pausan fuera del viewport y se desactivan con `prefers-reduced-motion`; en móvil se reduce la amplitud 3D.
-- La versión de caché vigente es `miguelodon-v1.2.1`; los vídeos continúan fuera del precache inicial.
+- La versión de caché vigente es `miguelodon-v1.2.6`; los vídeos continúan fuera del precache inicial.
 
 ## Instalación PWA
 

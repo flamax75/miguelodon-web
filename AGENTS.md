@@ -46,7 +46,7 @@ Después, ejecutar `git status --short --branch`, revisar `git log`, contrastar 
 - Usar nombres de archivos en minúsculas y kebab-case.
 - Evitar animaciones de propiedades que disparen layout; preferir `transform` y `opacity`.
 - Mantener la clase `is-in-view` y `IntersectionObserver` para pausar títulos, ticker, hero y placa corporativa fuera de pantalla.
-- La placa de Nosotros debe conservar la imagen completa (`height: auto`/`object-fit: contain`), rotación vertical limitada y amplitud reducida en móvil.
+- En Nosotros, mantener la placa de vídeo antes del encabezado 02 y sus textos. La placa debe conservar el vídeo completo (`height: auto`/`object-fit: contain`), rotación vertical limitada y amplitud reducida en móvil.
 - El fondo de portada vigente es la ilustración conceptual limpia `assets/servicios/corte-laser.webp`; no volver a usar el banner corporativo como fondo porque contiene textos y logotipos incrustados.
 - Toda interacción nueva debe disponer de foco visible, etiqueta accesible y alternativa sin movimiento.
 - Validar que no existan errores JavaScript, enlaces rotos, desbordamiento horizontal ni regresiones del service worker.
