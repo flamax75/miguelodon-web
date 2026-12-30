@@ -66,11 +66,13 @@ a { color: inherit; }
 .intro__shade { z-index: 2; pointer-events: none; background: linear-gradient(180deg, rgba(11,13,14,.04), rgba(11,13,14,.28)); }
 .intro__skip {
   position: absolute; z-index: 4; right: max(1.2rem, env(safe-area-inset-right)); top: max(1.2rem, env(safe-area-inset-top));
-  padding: .52rem .72rem; border: 1px solid rgba(255,255,255,.4); background: rgba(11,13,14,.6); color: var(--white);
+  padding: .52rem .72rem; border: 1px solid #929496; background: transparent; color: #c4c6c8;
+  text-shadow: 0 1px 3px #000, 0 0 4px #000;
   font: 600 .6rem var(--font-display); letter-spacing: .08em; text-transform: uppercase; cursor: pointer;
 }
 .intro__skip::after { content: ""; position: absolute; inset: 50% 0 auto; height: max(100%, 48px); transform: translateY(-50%); }
-.intro__skip:hover { border-color: var(--green); color: var(--green); }
+.intro__skip:hover { border-color: #b6b8ba; color: #dedfe0; }
+.intro__skip:focus-visible { outline-color: #c4c6c8; }
 
 /* Cabecera */
 .site-header {

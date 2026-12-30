@@ -2,6 +2,12 @@
 
 Última actualización: 30 de diciembre de 2026.
 
+## Botón de introducción y caché v1.2.13
+
+- «Saltar introducción» usa tonos grises en texto, borde y foco, con fondo transparente y sombra de texto. Se mantienen posición, tamaño y comportamiento.
+- Chrome comprobó el botón en 12 tamaños simulados, incluidos móvil horizontal y escritorio. Activación por clic y Enter, cierre de la intro y cachés verificadas. Revisión en teléfono físico pendiente.
+- Caché renovada a `miguelodon-v1.2.13`. Verificación de Pages pendiente.
+
 ## Nuestros trabajos y caché v1.2.12
 
 - El vídeo ocupa todo el ancho de la sección, igual que la placa de Nosotros. Se conservan las cuatro franjas, el formato 16:9, los 14 segundos y los 24 fotogramas por segundo. Las fotografías de la moto y el emblema se ampliaron proporcionalmente con fondos desenfocados para reducir los espacios negros.
