@@ -1,4 +1,4 @@
-const CACHE_VERSION = "miguelodon-v1.2.8";
+const CACHE_VERSION = "miguelodon-v1.2.9";
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 const BASE = new URL("./", self.location.href);

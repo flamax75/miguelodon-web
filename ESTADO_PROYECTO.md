@@ -2,6 +2,11 @@
 
 Última actualización: 30 de diciembre de 2026.
 
+## Imágenes de servicios y caché v1.2.9
+
+- El commit `435dcf2` de `origin/main` reemplazó los seis WebP de 1672 × 941 por versiones de 1600 × 1200 en `assets/servicios/`. Los archivos locales y públicos coinciden byte por byte con `Descargas/miguelodon-servicios.zip`. El SW público coincide con la versión `v1.2.8` de ese commit.
+- Caché local renovada a `v1.2.9`. Sincronización desde VS Code a cargo del usuario.
+
 ## Ajuste v1.2.7
 
 - Inicio con main y origin/main en e556067. El dominio sin www redirige a https://www.miguelodon.com/ conforme a CNAME.
