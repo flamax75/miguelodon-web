@@ -2,13 +2,20 @@
 
 Última actualización: 30 de diciembre de 2026.
 
+## Ajuste v1.2.7
+
+- Inicio con main y origin/main en e556067. El dominio sin www redirige a https://www.miguelodon.com/ conforme a CNAME.
+- SEO local e indexación habilitada. Santa Cruz de la Sierra, Bolivia. Enlaces de llamada y WhatsApp para ambos números. Caché `miguelodon-v1.2.7`.
+- Chrome comprobó las seis imágenes, los cuatro enlaces, las cachés y el ancho en 12 tamaños simulados. JSON-LD y sitemap validados. Revisión en teléfono físico pendiente.
+- Verificación de Pages pendiente.
+
+## Historial
+
 ## Ajuste v1.2.6
 
 - Inicio en main y origin/main con el vídeo de presentación de dc4c3a1. En Nosotros, la placa precede al encabezado 02 y al texto. Caché `miguelodon-v1.2.6`.
 - Chrome automatizado confirmó el orden, las dimensiones y la ausencia de desbordamiento horizontal en los 11 anchos de AGENTS y a 667 × 375. Recarga offline comprobada en la raíz. Pendiente revisión en teléfono físico.
 - Publicación pendiente de verificar en Pages.
-
-## Historial
 
 ## Estado operativo v1.2.1
 

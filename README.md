@@ -7,9 +7,8 @@ Sitio corporativo estático de **MIGUELODÓN CORP**, desarrollado por **Flamax M
 - Repositorio: <https://github.com/flamax75/miguelodon-web>.
 - Rama de publicación: `main`.
 - Publicación automática: **Deploy from a branch → main → / (root)**, configurada manualmente por el usuario. Sin workflow personalizado.
-- Publicación provisional activa: <https://flamax75.github.io/miguelodon-web/>.
-- Dominio definitivo reservado: `https://miguelodon.com` (todavía no conectado).
-- La versión provisional incluye `noindex, nofollow`; no existe archivo `CNAME` y no se debe crear hasta aprobar la migración.
+- Dominio público y canónico <https://www.miguelodon.com/> según CNAME. El dominio sin www redirige al principal.
+- Indexación habilitada con robots.txt y sitemap.xml.
 - Consulta [ESTADO_PROYECTO.md](ESTADO_PROYECTO.md) para el estado operativo y los pasos pendientes.
 
 ## Tecnología
@@ -66,7 +65,7 @@ Cada push a `main` activa el mecanismo nativo de Pages. No crear mecanismos alte
 - Los títulos principales usan relieve metálico multicapa, reflejos y oscilaciones con ritmos diferenciados.
 - En Nosotros, el vídeo de presentación aparece primero en la placa suspendida 3D, seguido de «02 // NÚCLEO INDUSTRIAL», «Metal, tecnología y visión» y sus textos. La placa conserva la oscilación limitada, el barrido luminoso y la respuesta sutil al cursor. El vídeo se reproduce en bucle sin sonido y usa la ilustración corporativa como póster.
 - Las animaciones ambientales se pausan fuera del viewport y se desactivan con `prefers-reduced-motion`; en móvil se reduce la amplitud 3D.
-- La versión de caché vigente es `miguelodon-v1.2.6`; los vídeos continúan fuera del precache inicial.
+- La versión de caché vigente es `miguelodon-v1.2.7`; los vídeos continúan fuera del precache inicial.
 
 ## Instalación PWA
 
@@ -84,17 +83,10 @@ El cierre y «Ahora no» se recuerdan durante la sesión con `miguelodon-install
 - Si cambian recursos cacheados, incrementar `CACHE_VERSION` y actualizar PRECACHE en `sw.js`; los vídeos nunca se precachean. Confirmar eliminación de cachés anteriores.
 - Publicar mediante commit y push a `main`; verificar el SHA de Pages y comparar archivos públicos. Registrar el resultado en ESTADO_PROYECTO sin confundir código local con publicación.
 
-## Migración posterior a miguelodon.com
+## SEO local
 
-Solo después de la aprobación final:
-
-1. Retirar `noindex, nofollow` del `<meta name="robots">`.
-2. Cambiar `canonical`, Open Graph, JSON-LD y `sitemap.xml` a `https://miguelodon.com/`.
-3. Cambiar `robots.txt` para permitir rastreo y declarar el sitemap definitivo.
-4. Crear `CNAME` con `miguelodon.com`, configurar el dominio en GitHub Pages y posteriormente los DNS indicados por GitHub.
-5. Activar HTTPS, verificar redirección desde `www` si se configura y solicitar indexación en Search Console.
-6. Incrementar `CACHE_VERSION` en `sw.js` y validar instalación/actualización de la PWA bajo la raíz del dominio.
+Mantener la URL pública en canonical, Open Graph, JSON-LD y sitemap.xml. Al cambiar los contactos, actualizar el panel y los datos estructurados de LocalBusiness.
 
 ## Contacto publicado
 
-MIGUELODÓN CORP · Avenida 2 de Agosto #5135 · Santa Cruz de la Sierra, Bolivia · WhatsApp +591 71616317 · horario informado: 08:30–12:30 y 14:00–18:00. No se publican días de apertura ni URL de Facebook no confirmados.
+MIGUELODÓN CORP · Avenida 2 de Agosto #5135 · Santa Cruz de la Sierra, Bolivia · Llamadas y WhatsApp +591 71616317 y +591 74133104 · horario informado: 08:30–12:30 y 14:00–18:00. No se publican días de apertura ni URL de Facebook no confirmados.

@@ -24,7 +24,7 @@ Después, ejecutar `git status --short --branch`, revisar `git log`, contrastar 
 - No inventar años, certificaciones, maquinaria, cifras, clientes, testimonios, días de apertura ni capacidades técnicas.
 - Las imágenes de servicios y el banner son **ilustraciones**; las imágenes de galería son recortes de fotografías reales del catálogo facilitado. Mantener esta distinción.
 - No afirmar que una imagen ilustrativa representa instalaciones o trabajos reales.
-- Contacto confirmado: Avenida 2 de Agosto #5135, Santa Cruz de la Sierra, Bolivia; WhatsApp `+591 71616317`; horario `08:30–12:30 y 14:00–18:00`; Facebook indicado únicamente como “Miguelodon Corp - Cortes laser”.
+- Contacto confirmado: Avenida 2 de Agosto #5135, Santa Cruz de la Sierra, Bolivia; llamadas y WhatsApp `+591 71616317` y `+591 74133104`; horario `08:30–12:30 y 14:00–18:00`; Facebook indicado únicamente como “Miguelodon Corp - Cortes laser”.
 
 ## Publicación y dominio
 
@@ -32,8 +32,8 @@ Después, ejecutar `git status --short --branch`, revisar `git log`, contrastar 
 - Provisional: `https://flamax75.github.io/miguelodon-web/`.
 - Mecanismo oficial: **Deploy from a branch → main → / (root)**. No crear workflows personalizados ni mecanismos alternativos sin autorización expresa.
 - No equiparar push aceptado o HTTP 200 con despliegue actualizado: contrastar el SHA de la ejecución y los archivos públicos, especialmente `sw.js`, con el commit esperado.
-- Dominio futuro: `https://miguelodon.com`, sin `www`.
-- Hasta aprobación explícita: no crear `CNAME`, no tocar DNS y conservar `noindex` en la versión provisional.
+- Dominio canónico vigente `https://www.miguelodon.com/` según CNAME.
+- Conservar CNAME y DNS hasta aprobación explícita. Mantener indexación en el dominio público.
 - Antes de cada publicación, incrementar la constante `CACHE_VERSION` de `sw.js` si cambian recursos cacheados.
 - No precachear los vídeos de introducción.
 

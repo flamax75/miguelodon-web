@@ -1,6 +1,4 @@
-# Publicación provisional: no indexar hasta conectar miguelodon.com.
 User-agent: *
-Disallow: /
+Allow: /
 
-# Al activar el dominio: usar Allow: / y habilitar esta línea:
-# Sitemap: https://miguelodon.com/sitemap.xml
+Sitemap: https://www.miguelodon.com/sitemap.xml
