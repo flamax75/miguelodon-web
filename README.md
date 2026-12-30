@@ -65,8 +65,8 @@ Cada push a `main` activa el mecanismo nativo de Pages. No crear mecanismos alte
 - Los títulos principales usan relieve metálico multicapa, reflejos y oscilaciones con ritmos diferenciados.
 - En Nosotros, el vídeo de presentación aparece primero en la placa suspendida 3D, seguido de «02 // NÚCLEO INDUSTRIAL», «Metal, tecnología y visión» y sus textos. La placa conserva la oscilación limitada, el barrido luminoso y la respuesta sutil al cursor. El vídeo se reproduce en bucle sin sonido y usa la ilustración corporativa como póster.
 - Las animaciones ambientales se pausan fuera del viewport y se desactivan con `prefers-reduced-motion`; en móvil se reduce la amplitud 3D.
-- «Nuestros trabajos» usa `assets/videos/miguelodon-trabajos.mp4` en horizontal 16:9 (1280 × 720). Se adapta al ancho disponible y limita su altura al 45 % del viewport. Se reproduce automáticamente en silencio y en bucle, con controles y pausa inicial si se prefiere movimiento reducido.
-- La versión de caché del repositorio es `miguelodon-v1.2.11`; los vídeos continúan fuera del precache inicial.
+- «Nuestros trabajos» usa `assets/videos/miguelodon-trabajos.mp4` en horizontal 16:9 (1280 × 720) y ocupa el mismo ancho que la placa de Nosotros. Las cuatro franjas simultáneas incluyen dos fotos reencuadradas con fondos desenfocados dentro del MP4. Se reproduce automáticamente en silencio y en bucle, con controles y pausa inicial si se prefiere movimiento reducido.
+- La versión de caché del repositorio es `miguelodon-v1.2.12`; los vídeos continúan fuera del precache inicial.
 
 ## Instalación PWA
 

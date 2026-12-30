@@ -2,6 +2,12 @@
 
 Última actualización: 30 de diciembre de 2026.
 
+## Nuestros trabajos y caché v1.2.12
+
+- El vídeo ocupa todo el ancho de la sección, igual que la placa de Nosotros. Se conservan las cuatro franjas, el formato 16:9, los 14 segundos y los 24 fotogramas por segundo. Las fotografías de la moto y el emblema se ampliaron proporcionalmente con fondos desenfocados para reducir los espacios negros.
+- Chrome confirmó el mismo ancho exterior en ambas secciones, formato 16:9 y ausencia de desbordamiento en 12 tamaños simulados, incluido móvil horizontal. Bucle y movimiento reducido comprobados. Pendiente revisión en teléfono físico.
+- Caché local v1.2.12. Sincronización pendiente desde VS Code.
+
 ## Nuestros trabajos y caché v1.2.11
 
 - El MP4 sin sufijo de Descargas coincide con el vídeo vertical anterior de 450 × 800. Se integró la copia horizontal `miguelodon-trabajos (1).mp4`, idéntica a la copia (2), en la ruta habitual de publicación. Formato 1280 × 720, sin pista de audio. El vídeo de Nosotros conserva su hash.
