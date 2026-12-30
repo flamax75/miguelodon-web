@@ -2,6 +2,12 @@
 
 Última actualización: 30 de diciembre de 2026.
 
+## Nuestros trabajos y caché v1.2.11
+
+- El MP4 sin sufijo de Descargas coincide con el vídeo vertical anterior de 450 × 800. Se integró la copia horizontal `miguelodon-trabajos (1).mp4`, idéntica a la copia (2), en la ruta habitual de publicación. Formato 1280 × 720, sin pista de audio. El vídeo de Nosotros conserva su hash.
+- Chrome automatizado confirmó reproducción automática, silencio, bucle, pausa inicial con movimiento reducido y proporción 16:9 sin desbordamiento en 12 tamaños, incluido móvil horizontal. Pendiente revisión en teléfono físico.
+- Caché local renovada desde v1.2.10. Sincronización pendiente desde VS Code.
+
 ## Imágenes de servicios y caché v1.2.9
 
 - El commit `435dcf2` de `origin/main` reemplazó los seis WebP de 1672 × 941 por versiones de 1600 × 1200 en `assets/servicios/`. Los archivos locales y públicos coinciden byte por byte con `Descargas/miguelodon-servicios.zip`. El SW público coincide con la versión `v1.2.8` de ese commit.

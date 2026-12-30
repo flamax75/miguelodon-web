@@ -196,7 +196,7 @@ a { color: inherit; }
 .works { text-align: center; padding-bottom: clamp(3rem, 7vw, 6rem); }
 .works .plate-title { margin: 0 auto 2.5rem; padding-right: 0; }
 .works video {
-  width: min(100%, 450px, 45svh);
+  width: min(100%, 1280px, 80svh);
   height: auto;
   margin-inline: auto;
   border: 1px solid var(--line);
